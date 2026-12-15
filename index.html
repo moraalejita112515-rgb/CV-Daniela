@@ -729,7 +729,43 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
             z-index: 10;
+        }
+
+        .btn-mode-toggle {
+            height: 44px;
+            padding: 0 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid rgba(255, 215, 230, 0.25);
+            color: var(--accent-rose-soft);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 12.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 15px rgba(244, 114, 182, 0.15);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .btn-mode-toggle:hover,
+        .btn-mode-toggle.active-remote {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.28) 0%, rgba(168, 85, 247, 0.28) 100%);
+            border-color: var(--accent-rose);
+            color: #ffffff;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(244, 114, 182, 0.35);
+        }
+
+        .btn-mode-toggle i {
+            width: 16px;
+            height: 16px;
         }
 
         .btn-minimal-trigger {
@@ -803,6 +839,8 @@
             border-radius: 20px;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(244, 114, 182, 0.2);
             max-width: 580px;
+            max-height: 88vh;
+            overflow-y: auto;
             width: 100%;
             padding: 24px;
             position: relative;
@@ -2426,10 +2464,14 @@
 
     </main>
 
-    <!-- BOTÓN MINIMALISTA INFERIOR (SIN TEXTO DESCRIPTIVO) -->
+    <!-- BOTÓN MINIMALISTA INFERIOR + CAMBIO A PERFIL REMOTO -->
     <div class="bottom-print-bar">
-        <button class="btn-minimal-trigger" onclick="openPrintModal()" aria-label="Opciones de documento">
+        <button class="btn-minimal-trigger" onclick="openPrintModal()" aria-label="Opciones de documento" title="Imprimir o descargar PDF">
             <i data-lucide="printer"></i>
+        </button>
+        <button class="btn-mode-toggle" id="profileModeToggle" onclick="toggleRemoteViewMode()" aria-pressed="false" title="Alternar vista entre CV General y Perfil Remoto Administrativo">
+            <i data-lucide="laptop"></i>
+            <span id="profileModeToggleLabel">Vista: Perfil Remoto</span>
         </button>
     </div>
 
@@ -2476,6 +2518,17 @@
                         <h4>3. Formato Creativo / Portafolio Web</h4>
                         <p class="format-desc">
                             Diseños con alto componente visual, infografías o versiones en página web interactiva (HTML/CSS). Excelente para diferenciarse al enviar un enlace directo o para perfiles digitales, de diseño, marketing y tecnología.
+                        </p>
+                    </div>
+                </label>
+
+                <!-- 4. PERFIL REMOTO ADMINISTRATIVO (ATS) -->
+                <label class="format-card" onclick="selectFormat('remote', this)">
+                    <input type="radio" name="printFormatChoice" value="remote" class="format-radio">
+                    <div class="format-info">
+                        <h4>4. Perfil Remoto Administrativo (ATS – Texto Seleccionable)</h4>
+                        <p class="format-desc">
+                            Versión optimizada para postular a trabajos remotos en administración y soporte digital (sin foto ni datos sensibles, enfocada en gestión a distancia, atención por canales digitales, plataformas web y rápida adaptación a nuevos software).
                         </p>
                     </div>
                 </label>
@@ -2527,6 +2580,72 @@
     <!-- Scripts de Interacción y Sincronización Dinámica -->
     <script>
         let currentSelectedFormat = 'executive';
+        let isRemoteProfileActive = false;
+
+        const PROFILE_MODES = {
+            general: {
+                subtitle: 'Tecnóloga en Gestión Administrativa | Estudiante de Administración de Empresas',
+                profileHtml: `<span class="profile-highlight">Tecnóloga en Gestión Administrativa del SENA</span> y estudiante profesional de <span class="profile-highlight">Administración de Empresas</span>, con más de 4 años de experiencia continua en el sector administrativo y de servicios de salud desempeñándome como Auxiliar Administrativa y Auxiliar de Recepción. Especializada en atención presencial y digital al usuario (WhatsApp corporativo), gestión y validación de autorizaciones en plataformas de medicina prepagada, y organización integral de archivo clínico y administrativo. Profesional organizada, resolutiva y con alta estabilidad laboral, capaz de liderar procesos, trabajar en equipo y solucionar problemas rápidamente.`,
+                expRole: 'Auxiliar Administrativa y Auxiliar de Recepción',
+                expBullets: [
+                    '<strong>• Recepción y Atención al Usuario:</strong> Recepción presencial de pacientes y servicio al cliente por medio de WhatsApp corporativo (orientación de exámenes, agendamiento, cotizaciones y entrega de resultados).',
+                    '<strong>• Gestión de Medicina Prepagada:</strong> Tramitación, validación y gestión de autorizaciones médicas en plataformas digitales de medicina prepagada y aseguradoras.',
+                    '<strong>• Gestión Administrativa y Archivo:</strong> Apoyo administrativo operativo, organización, clasificación y control de archivo físico y digital.'
+                ],
+                softSkills: ['Liderazgo', 'Solución Rápida de Problemas', 'Trabajo en Equipo', 'Organización', 'Responsabilidad'],
+                techSkills: ['Auxiliar de Recepción', 'Medicina Prepagada', 'WhatsApp Corporativo', 'Organización de Archivo', 'Operación de Eventos', 'Excel Básico', 'Paquete Office'],
+                btnLabel: 'Vista: Perfil Remoto'
+            },
+            remote: {
+                subtitle: 'Asistente Administrativa Remota | Tecnóloga en Gestión Administrativa | Estudiante de Administración de Empresas',
+                profileHtml: `<span class="profile-highlight">Tecnóloga en Gestión Administrativa del SENA</span> y estudiante de <span class="profile-highlight">Administración de Empresas</span>, con más de 4 años de experiencia continua en soporte administrativo, atención digital al usuario y gestión documental en el sector salud. Experiencia comprobada en manejo de canales corporativos (WhatsApp Corporativo), agendamiento, elaboración de cotizaciones, trámite y validación de autorizaciones en portales web de aseguradoras y medicina prepagada, y organización de archivo digital. Profesional autónoma, organizada y con <span class="profile-highlight">rápida capacidad de aprendizaje para adaptarse a nuevos software</span> y operar procesos administrativos de forma remota con excelencia.`,
+                expRole: 'Auxiliar Administrativa y Atención al Usuario (Presencial y Digital)',
+                expBullets: [
+                    '<strong>• Atención Digital al Cliente y Agendamiento:</strong> Gestión diaria del canal digital WhatsApp corporativo para orientación de servicios, programación de citas, envío de cotizaciones y entrega oportuna de resultados.',
+                    '<strong>• Gestión en Plataformas Web y Autorizaciones:</strong> Radicación, validación y seguimiento de autorizaciones médicas en portales digitales de medicina prepagada y aseguradoras.',
+                    '<strong>• Soporte Administrativo y Archivo Digital:</strong> Apoyo administrativo transversal, clasificación, digitalización y control ordenado de archivo clínico y administrativo para consulta rápida.'
+                ],
+                softSkills: ['Autogestión Remota', 'Aprendizaje Rápido', 'Comunicación Asertiva', 'Solución Rápida de Problemas', 'Liderazgo', 'Trabajo en Equipo'],
+                techSkills: ['Asistencia Administrativa Digital', 'Plataformas Web de Salud', 'WhatsApp Corporativo', 'Organización de Archivo Digital', 'Excel Básico', 'Paquete Office', 'Inglés Básico (Nivel 2)'],
+                btnLabel: 'Volver a: CV General'
+            }
+        };
+
+        function applyProfileView(modeKey) {
+            const cfg = PROFILE_MODES[modeKey];
+            if (!cfg) return;
+            const h2 = document.querySelector('.header-content h2');
+            const pText = document.querySelector('.profile-text');
+            const expRole = document.querySelector('.timeline-card .item-role');
+            const expList = document.querySelector('.timeline-card .item-list');
+            const skillBlocks = document.querySelectorAll('.skills-container > div');
+            const toggleBtn = document.getElementById('profileModeToggle');
+            const toggleLabel = document.getElementById('profileModeToggleLabel');
+
+            if (h2) h2.textContent = cfg.subtitle;
+            if (pText) pText.innerHTML = cfg.profileHtml;
+            if (expRole) expRole.textContent = cfg.expRole;
+            if (expList) expList.innerHTML = cfg.expBullets.map(b => `<li>${b}</li>`).join('');
+            if (skillBlocks[0]) {
+                const tagsBox = skillBlocks[0].querySelector('.skill-tags');
+                if (tagsBox) tagsBox.innerHTML = cfg.techSkills.map(t => `<span class="tag-pill">${t}</span>`).join('');
+            }
+            if (skillBlocks[1]) {
+                const tagsBox = skillBlocks[1].querySelector('.skill-tags');
+                if (tagsBox) tagsBox.innerHTML = cfg.softSkills.map(t => `<span class="tag-pill">${t}</span>`).join('');
+            }
+            if (toggleLabel) toggleLabel.textContent = cfg.btnLabel;
+            if (toggleBtn) {
+                toggleBtn.classList.toggle('active-remote', modeKey === 'remote');
+                toggleBtn.setAttribute('aria-pressed', modeKey === 'remote' ? 'true' : 'false');
+            }
+        }
+
+        function toggleRemoteViewMode() {
+            isRemoteProfileActive = !isRemoteProfileActive;
+            applyProfileView(isRemoteProfileActive ? 'remote' : 'general');
+            showToast(isRemoteProfileActive ? 'Vista cambiada a Perfil Remoto Administrativo' : 'Vista cambiada a CV General');
+        }
 
         // Funciones del Modal de Foto (Lightbox)
         function openPhotoLightbox() {
@@ -2583,7 +2702,13 @@
 
         // Ejecución de impresión directa
         function executeSelectedPrint() {
-            document.body.className = `print-mode-${currentSelectedFormat}`;
+            if (currentSelectedFormat === 'remote') {
+                isRemoteProfileActive = true;
+                applyProfileView('remote');
+                document.body.className = 'print-mode-ats';
+            } else {
+                document.body.className = `print-mode-${currentSelectedFormat}`;
+            }
             closePrintModal();
 
             setTimeout(() => {
@@ -2592,9 +2717,14 @@
         }
 
         // Genera PDF vectorial 100% texto seleccionable para sistemas ATS (sin imagen rasterizada ni datos sensibles)
-        function generateSelectableATSPDF(fileName) {
+        function generateSelectableATSPDF(fileName, isRemote = false) {
             const jsPDFConstructor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
             if (!jsPDFConstructor) return false;
+
+            const prevRemoteState = isRemoteProfileActive;
+            if (isRemote && !isRemoteProfileActive) {
+                applyProfileView('remote');
+            }
 
             const doc = new jsPDFConstructor({ orientation: 'portrait', unit: 'mm', format: 'letter' });
             const margin = 15;
@@ -2642,12 +2772,18 @@
 
             doc.setFont('helvetica', 'bold');
             doc.setFontSize(10);
-            doc.text('Tecnologa en Gestion Administrativa | Estudiante de Administracion de Empresas', 107.95, y, { align: 'center' });
+            const subtitleText = isRemote
+                ? 'Asistente Administrativa Remota | Tecnologa en Gestion Administrativa | Administracion de Empresas'
+                : 'Tecnologa en Gestion Administrativa | Estudiante de Administracion de Empresas';
+            doc.text(subtitleText, 107.95, y, { align: 'center' });
             y += 5;
 
             doc.setFont('helvetica', 'normal');
             doc.setFontSize(9);
-            doc.text('Villavicencio, Meta, Colombia | Cel: 321 984 2952 | Correo: moraalejita112515@gmail.com', 107.95, y, { align: 'center' });
+            const contactText = isRemote
+                ? 'Colombia (Modalidad 100% Remota) | Cel: +57 321 984 2952 | Correo: moraalejita112515@gmail.com'
+                : 'Villavicencio, Meta, Colombia | Cel: 321 984 2952 | Correo: moraalejita112515@gmail.com';
+            doc.text(contactText, 107.95, y, { align: 'center' });
             y += 3;
 
             addSection('Perfil Profesional');
@@ -2704,32 +2840,42 @@
             });
 
             addSection('Referencias');
-            document.querySelectorAll('.ref-section-content > div').forEach(group => {
-                const gTitle = group.querySelector('.ref-group-title')?.innerText.trim() || '';
-                addWrapped(gTitle + ':', 9.2, 'bold');
-                group.querySelectorAll('.ref-card-compact').forEach(card => {
-                    const n = card.querySelector('.ref-name')?.innerText.trim() || '';
-                    const r = card.querySelector('.ref-role')?.innerText.trim() || '';
-                    const p = card.querySelector('.ref-phone')?.innerText.trim() || '';
-                    addWrapped(`- ${n} (${r}) | Tel: ${p}`, 8.8, 'normal', 3);
+            if (isRemote) {
+                addWrapped('Referencias laborales y personales verificables disponibles bajo solicitud.', 9, 'normal');
+            } else {
+                document.querySelectorAll('.ref-section-content > div').forEach(group => {
+                    const gTitle = group.querySelector('.ref-group-title')?.innerText.trim() || '';
+                    addWrapped(gTitle + ':', 9.2, 'bold');
+                    group.querySelectorAll('.ref-card-compact').forEach(card => {
+                        const n = card.querySelector('.ref-name')?.innerText.trim() || '';
+                        const r = card.querySelector('.ref-role')?.innerText.trim() || '';
+                        const p = card.querySelector('.ref-phone')?.innerText.trim() || '';
+                        addWrapped(`- ${n} (${r}) | Tel: ${p}`, 8.8, 'normal', 3);
+                    });
                 });
-            });
+            }
 
             doc.save(fileName);
+            if (isRemote && !prevRemoteState) {
+                applyProfileView('general');
+            }
             return true;
         }
 
         // Descarga directa a archivo PDF sin corrupción y con medidas Carta exactas
         async function downloadCurriculumPDF() {
-            document.body.className = `print-mode-${currentSelectedFormat}`;
+            const isRemote = currentSelectedFormat === 'remote';
+            document.body.className = isRemote ? 'print-mode-ats' : `print-mode-${currentSelectedFormat}`;
             closePrintModal();
 
-            const formatName = currentSelectedFormat === 'ats' ? 'ATS-Harvard' : (currentSelectedFormat === 'creative' ? 'Creativo' : 'Ejecutivo');
+            const formatName = isRemote
+                ? 'Remoto-ATS'
+                : (currentSelectedFormat === 'ats' ? 'ATS-Harvard' : (currentSelectedFormat === 'creative' ? 'Creativo' : 'Ejecutivo'));
             const fileName = `CV-Daniela-Jimenez-${formatName}.pdf`;
 
-            // En modo ATS generamos PDF con texto 100% seleccionable (legible por robots ATS)
-            if (currentSelectedFormat === 'ats' && generateSelectableATSPDF(fileName)) {
-                showToast('PDF ATS con texto seleccionable descargado');
+            // En modos ATS (General o Remoto) generamos PDF con texto 100% seleccionable
+            if ((currentSelectedFormat === 'ats' || isRemote) && generateSelectableATSPDF(fileName, isRemote)) {
+                showToast(isRemote ? 'PDF Remoto ATS descargado con éxito' : 'PDF ATS con texto seleccionable descargado');
                 return;
             }
 
