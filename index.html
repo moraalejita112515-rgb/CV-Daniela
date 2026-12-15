@@ -1,3012 +1,1099 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hoja de Vida - Daniela Alejandra Jiménez Mora | Gestión Administrativa & Salud</title>
-    <meta name="description" content="Hoja de Vida de Daniela Alejandra Jiménez Mora. Tecnóloga en Gestión Administrativa del SENA y estudiante de Administración de Empresas. Experiencia en el sector salud, atención a usuarios, medicina prepagada y archivo clínico.">
-    <meta name="author" content="Daniela Alejandra Jiménez Mora">
-    <meta name="robots" content="index, follow">
-
-    <!-- Open Graph / Meta etiquetas para precargas en Redes Sociales (WhatsApp, LinkedIn, Facebook, Telegram) -->
-    <meta property="og:type" content="profile">
-    <meta property="og:site_name" content="Daniela Alejandra Jiménez Mora - CV">
-    <meta property="og:title" content="Daniela Alejandra Jiménez Mora">
-    <meta property="og:description" content="Tecnóloga en Gestión Administrativa | Estudiante de Administración de Empresas. Experiencia en Laboratorio Clínico, Medicina Prepagada y Servicio al Usuario.">
-    <meta property="og:image" content="img/og-preview.jpg">
-    <meta property="og:image:secure_url" content="img/og-preview.jpg">
-    <meta property="og:image:type" content="image/jpeg">
-    <meta property="og:image:width" content="680">
-    <meta property="og:image:height" content="680">
-    <meta property="og:image:alt" content="Daniela Alejandra Jiménez Mora - Tecnóloga en Gestión Administrativa & Estudiante de Administración de Empresas">
-    <meta property="og:locale" content="es_CO">
-
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Daniela Alejandra Jiménez Mora">
-    <meta name="twitter:description" content="Tecnóloga en Gestión Administrativa | Estudiante de Administración de Empresas. Perfil Administrativo & Salud.">
-    <meta name="twitter:image" content="img/og-preview.jpg">
-    <meta name="twitter:image:alt" content="Daniela Alejandra Jiménez Mora - CV">
-
-    <!-- Precarga de recursos clave para máximo rendimiento -->
-    <link rel="preload" href="img/foto-perfil.jpg" as="image">
-    <link rel="preload" href="img/og-preview.jpg" as="image">
-
-    <!-- Tipografía: Syne para títulos modernos distinguidos + Plus Jakarta Sans & Inter para lectura técnica -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
-    <!-- Iconos vectoriales profesionales estilo React Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Scripts de generación PDF y utilidades cliente -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-    <style>
-        :root {
-            /* Paleta Cristalina Femenina, Sofisticada, Antiséptica & Futurista (SOLO WEB) */
-            --bg-deep: #0e0a16;
-            --glass-card: rgba(255, 255, 255, 0.048);
-            --glass-card-hover: rgba(255, 255, 255, 0.088);
-            --glass-border: rgba(255, 215, 230, 0.16);
-            --glass-border-specular: rgba(255, 215, 230, 0.38);
-            --glass-blur: blur(24px);
-            --glass-blur-heavy: blur(36px);
-            
-            /* Acentos Oro Rosa, Cuarzo Lavanda y Perla Luminosa */
-            --accent-rose: #f472b6;
-            --accent-rose-soft: #fbcfe8;
-            --accent-lavender: #c084fc;
-            --accent-glow: rgba(244, 114, 182, 0.3);
-            --gradient-accent: linear-gradient(135deg, #f472b6 0%, #c084fc 50%, #38bdf8 100%);
-            
-            /* Textos Web */
-            --text-heading: #fdf2f8;
-            --text-body: #e2e8f0;
-            --text-muted: #cbd5e1;
-            
-            /* Sombra Glass con Resplandor Femenino */
-            --shadow-glass: 0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--glass-border);
-            --shadow-rose-glow: 0 0 35px -5px rgba(244, 114, 182, 0.32);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-        }
-
-        /* ========================================================
-           EXPERIENCIA EN PANTALLA: ESTÉTICA FEMENINA SOFISTICADA
-           ======================================================== */
-        body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--bg-deep);
-            color: var(--text-body);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 30px 16px 50px 16px;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* Luces orbe volumétricas de fondo: Oro Rosa, Amatista y Turquesa Hielo */
-        .ambient-sphere {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(130px);
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0.46;
-            animation: etherealFloat 16s ease-in-out infinite alternate;
-        }
-
-        .sphere-1 {
-            width: 580px;
-            height: 580px;
-            background: radial-gradient(circle, #db2777 0%, rgba(219, 39, 119, 0) 70%);
-            top: -120px;
-            left: -80px;
-        }
-
-        .sphere-2 {
-            width: 620px;
-            height: 620px;
-            background: radial-gradient(circle, #7e22ce 0%, rgba(126, 34, 206, 0) 70%);
-            bottom: -140px;
-            right: -100px;
-            animation-delay: -8s;
-        }
-
-        .sphere-3 {
-            width: 440px;
-            height: 440px;
-            background: radial-gradient(circle, #f472b6 0%, rgba(244, 114, 182, 0) 70%);
-            top: 40%;
-            left: 55%;
-            opacity: 0.28;
-            animation-duration: 20s;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: 
-                radial-gradient(rgba(244, 114, 182, 0.08) 1px, transparent 1px),
-                linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-            background-size: 32px 32px, 64px 64px, 64px 64px;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        @keyframes etherealFloat {
-            0% { transform: scale(1) translate(0, 0); opacity: 0.35; }
-            50% { transform: scale(1.1) translate(25px, 20px); opacity: 0.55; }
-            100% { transform: scale(0.92) translate(-25px, -20px); opacity: 0.35; }
-        }
-
-        /* ========================================================
-           CONTENEDOR MAESTRO DE VIDRIO (WEB FLUIDA Y MODERNA)
-           ======================================================== */
-        .cv-sheet {
-            width: 100%;
-            max-width: 1080px;
-            margin: 0 auto;
-            min-height: auto;
-            background: rgba(255, 255, 255, 0.042);
-            backdrop-filter: var(--glass-blur-heavy);
-            -webkit-backdrop-filter: var(--glass-blur-heavy);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--shadow-glass);
-            border-radius: 22px;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            z-index: 2;
-            box-sizing: border-box;
-            overflow: hidden;
-            transition: box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-
-        .cv-sheet:hover {
-            border-color: rgba(255, 215, 230, 0.28);
-            box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.8), 0 0 40px rgba(244, 114, 182, 0.15);
-        }
-
-        /* Bisel superior de cristal en degradé Oro Rosa & Cuarzo */
-        .cv-sheet::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2.5px;
-            background: var(--gradient-accent);
-            z-index: 5;
-        }
-
-        /* ========================================================
-           ENCABEZADO DE CRISTAL FEMENINO & SOFISTICADO
-           ======================================================== */
-        .cv-header {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(244, 114, 182, 0.05) 50%, rgba(0, 0, 0, 0.18) 100%);
-            border-bottom: 1px solid var(--glass-border);
-            color: #ffffff;
-            padding: 22px 26px 20px 26px;
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            flex-shrink: 0;
-            position: relative;
-        }
-
-        .photo-container {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(244, 114, 182, 0.22) 100%);
-            border: 1.5px solid rgba(255, 215, 230, 0.45);
-            padding: 3.5px;
-            flex-shrink: 0;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 18px var(--accent-glow);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(10px);
-            cursor: pointer;
-            position: relative;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .photo-container:hover {
-            transform: scale(1.06);
-            border-color: rgba(251, 207, 232, 0.95);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(244, 114, 182, 0.55), 0 0 40px rgba(168, 85, 247, 0.3);
-        }
-
-        .photo-expand-badge {
-            position: absolute;
-            bottom: -2px;
-            right: -2px;
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
-            border: 2px solid #0e0a16;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 10px rgba(236, 72, 153, 0.6);
-            transition: transform 0.3s ease;
-        }
-
-        .photo-container:hover .photo-expand-badge {
-            transform: scale(1.15) rotate(10deg);
-        }
-
-        .photo-expand-badge svg {
-            width: 12px;
-            height: 12px;
-        }
-
-        .photo-wrapper {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #150f22;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
-        .photo-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-        }
-
-        .photo-fallback {
-            font-family: 'Syne', sans-serif;
-            font-size: 26px;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: -1px;
-            display: none;
-            text-shadow: 0 0 12px var(--accent-rose);
-        }
-
-        .header-content {
-            flex: 1;
-        }
-
-        .header-content h1 {
-            font-family: 'Syne', sans-serif;
-            font-size: 21.5px;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            text-transform: uppercase;
-            line-height: 1.15;
-            margin-bottom: 4px;
-            background: linear-gradient(135deg, #ffffff 30%, #fbcfe8 75%, #f472b6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .header-content h2 {
-            font-size: 11.8px;
-            font-weight: 500;
-            color: var(--accent-rose-soft);
-            margin-bottom: 11px;
-            letter-spacing: 0.01em;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 5px 16px;
-            font-size: 10.4px;
-            line-height: 1.35;
-            color: #e2e8f0;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 215, 230, 0.1);
-            padding: 4px 8px;
-            border-radius: 6px;
-            backdrop-filter: blur(8px);
-            transition: all 0.2s ease;
-        }
-
-        .contact-item:hover {
-            background: rgba(244, 114, 182, 0.12);
-            border-color: rgba(244, 114, 182, 0.45);
-            color: #ffffff;
-        }
-
-        .cv-icon {
-            width: 12px;
-            height: 12px;
-            min-width: 12px;
-            min-height: 12px;
-            stroke-width: 2.2;
-            display: inline-block;
-            vertical-align: middle;
-            color: var(--accent-rose);
-            flex-shrink: 0;
-        }
-
-        .contact-item strong {
-            color: #fdf2f8;
-            font-weight: 600;
-        }
-
-        /* ========================================================
-           CUERPO DE 2 COLUMNAS (60% / 40%) CON DISTRIBUCIÓN RESPONSIVA
-           ======================================================== */
-        .cv-body {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            flex: 1;
-            padding: 24px 28px 28px 28px;
-            gap: 20px;
-            overflow: visible;
-            background: rgba(14, 10, 22, 0.25);
-        }
-
-        .col-main {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .col-side {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .glass-module {
-            background: var(--glass-card);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border: 1px solid var(--glass-border);
-            border-radius: 16px;
-            padding: 18px 20px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-            position: relative;
-            overflow: hidden;
-            transition: all 0.25s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .glass-module:hover {
-            background: var(--glass-card-hover);
-            border-color: rgba(244, 114, 182, 0.35);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 0 15px rgba(244, 114, 182, 0.1);
-        }
-
-        .glass-module::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, rgba(255, 215, 230, 0.5) 0%, transparent 100%);
-        }
-
-        .module-grow {
-            flex: 1;
-            justify-content: flex-start;
-        }
-
-        /* ENCABEZADOS DE SECCIÓN */
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 10px;
-            padding-bottom: 4px;
-            border-bottom: 1.5px solid rgba(244, 114, 182, 0.4);
-        }
-
-        .section-icon-badge {
-            width: 22px;
-            height: 22px;
-            border-radius: 6px;
-            background: linear-gradient(135deg, rgba(244, 114, 182, 0.18) 0%, rgba(192, 132, 252, 0.15) 100%);
-            border: 1px solid rgba(244, 114, 182, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            box-shadow: 0 0 10px rgba(244, 114, 182, 0.22);
-        }
-
-        .section-icon-badge .cv-icon {
-            width: 12px;
-            height: 12px;
-            color: var(--accent-rose-soft);
-        }
-
-        .section-title {
-            font-family: 'Syne', sans-serif;
-            font-size: 12.2px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #ffffff;
-            line-height: 1;
-        }
-
-        /* PERFIL PROFESIONAL */
-        .profile-text {
-            font-size: 10.6px;
-            line-height: 1.52;
-            color: #e2e8f0;
-            text-align: justify;
-        }
-
-        .profile-highlight {
-            color: #ffffff;
-            font-weight: 600;
-            background: linear-gradient(135deg, rgba(244, 114, 182, 0.14) 0%, transparent 100%);
-            padding: 0 3px;
-            border-radius: 3px;
-            border-bottom: 1px solid rgba(244, 114, 182, 0.45);
-        }
-
-        /* EXPERIENCIA LABORAL */
-        .timeline-card {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .item-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 4px;
-            margin-bottom: 2px;
-        }
-
-        .item-role {
-            font-size: 11.6px;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .item-period {
-            font-size: 9.3px;
-            font-weight: 600;
-            color: var(--accent-rose-soft);
-            background: rgba(244, 114, 182, 0.12);
-            border: 1px solid rgba(244, 114, 182, 0.35);
-            padding: 2px 8px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        .item-company {
-            font-size: 10.5px;
-            font-weight: 600;
-            color: var(--accent-lavender);
-            margin-bottom: 8px;
-        }
-
-        .item-company span.subnote {
-            font-size: 9.2px;
-            font-weight: 400;
-            color: var(--text-muted);
-            font-style: italic;
-        }
-
-        .item-list {
-            list-style: none;
-            padding-left: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .item-list li {
-            font-size: 10.3px;
-            line-height: 1.46;
-            color: #e2e8f0;
-            text-align: justify;
-            margin-bottom: 1px;
-        }
-
-        .item-list li strong {
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        /* FORMACIÓN ACADÉMICA */
-        .edu-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .edu-card-sub {
-            padding-bottom: 6px;
-            border-bottom: 1px dashed rgba(255, 215, 230, 0.15);
-        }
-
-        .edu-card-sub:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .edu-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 4px;
-        }
-
-        .edu-degree {
-            font-size: 10.6px;
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.25;
-        }
-
-        .edu-year {
-            font-size: 9.2px;
-            font-weight: 600;
-            color: var(--accent-rose-soft);
-            white-space: nowrap;
-        }
-
-        .edu-institution {
-            font-size: 9.4px;
-            color: #cbd5e1;
-            line-height: 1.3;
-            margin-top: 2px;
-        }
-
-        /* HABILIDADES / PÍLDORAS */
-        .skills-container {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-        }
-
-        .skill-subgroup-title {
-            font-size: 9.6px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #ffffff;
-            margin-bottom: 5px;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 4.5px;
-        }
-
-        .tag-pill {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 215, 230, 0.16);
-            color: #fdf2f8;
-            font-size: 9.2px;
-            font-weight: 500;
-            padding: 3px 8.5px;
-            border-radius: 999px;
-            line-height: 1.3;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(8px);
-            transition: all 0.2s ease;
-        }
-
-        .tag-pill:hover {
-            background: rgba(244, 114, 182, 0.2);
-            border-color: var(--accent-rose);
-            color: #ffffff;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(244, 114, 182, 0.25);
-        }
-
-        /* CURSOS CORTOS */
-        .course-box {
-            font-size: 9.8px;
-            line-height: 1.48;
-            color: #e2e8f0;
-        }
-
-        .course-box strong {
-            color: var(--accent-rose-soft);
-        }
-
-        /* REFERENCIAS */
-        .ref-section-content {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .ref-group-title {
-            font-size: 9.4px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--accent-rose-soft);
-            margin-bottom: 3px;
-        }
-
-        .ref-grid-2col {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 5px;
-        }
-
-        .ref-card-compact {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 215, 230, 0.14);
-            border-radius: 8px;
-            padding: 5px 7px;
-            font-size: 8.8px;
-            line-height: 1.25;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            backdrop-filter: blur(8px);
-            transition: all 0.2s ease;
-        }
-
-        .ref-card-compact:hover {
-            background: rgba(244, 114, 182, 0.09);
-            border-color: rgba(244, 114, 182, 0.4);
-        }
-
-        .ref-name {
-            font-weight: 700;
-            color: #ffffff;
-            font-size: 9.2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .ref-role {
-            color: #cbd5e1;
-            font-size: 8.2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin: 1px 0;
-        }
-
-        .ref-phone {
-            font-weight: 600;
-            color: var(--accent-rose-soft);
-            font-size: 8.6px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .ref-phone .cv-icon {
-            width: 10px;
-            height: 10px;
-            min-width: 10px;
-            min-height: 10px;
-            color: var(--accent-rose);
-        }
-
-        /* ========================================================
-           BOTÓN MINIMALISTA WEB (SOLO ICONO, NO DESCRIPTIVO)
-           ======================================================== */
-        .bottom-print-bar {
-            margin-top: 26px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            z-index: 10;
-        }
-
-        .btn-mode-toggle {
-            height: 44px;
-            padding: 0 18px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border: 1px solid rgba(255, 215, 230, 0.25);
-            color: var(--accent-rose-soft);
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 12.5px;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 15px rgba(244, 114, 182, 0.15);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .btn-mode-toggle:hover,
-        .btn-mode-toggle.active-remote {
-            transform: translateY(-2px);
-            background: linear-gradient(135deg, rgba(236, 72, 153, 0.28) 0%, rgba(168, 85, 247, 0.28) 100%);
-            border-color: var(--accent-rose);
-            color: #ffffff;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(244, 114, 182, 0.35);
-        }
-
-        .btn-mode-toggle i {
-            width: 16px;
-            height: 16px;
-        }
-
-        .btn-minimal-trigger {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: var(--glass-blur);
-            -webkit-backdrop-filter: var(--glass-blur);
-            border: 1px solid rgba(255, 215, 230, 0.25);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 15px rgba(244, 114, 182, 0.15);
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .btn-minimal-trigger:hover {
-            transform: translateY(-2px) scale(1.08);
-            background: linear-gradient(135deg, rgba(236, 72, 153, 0.3) 0%, rgba(168, 85, 247, 0.3) 100%);
-            border-color: var(--accent-rose);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(244, 114, 182, 0.4);
-        }
-
-        .btn-minimal-trigger i {
-            width: 20px;
-            height: 20px;
-            color: var(--accent-rose-soft);
-            stroke-width: 2.2;
-            transition: transform 0.25s ease;
-        }
-
-        .btn-minimal-trigger:hover i {
-            transform: scale(1.1);
-            color: #ffffff;
-        }
-
-        /* ========================================================
-           MODAL SELECTOR DE FORMATOS
-           ======================================================== */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(14, 10, 22, 0.8);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            z-index: 1000;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-            animation: fadeIn 0.2s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.97); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .modal-glass-card {
-            background: rgba(22, 16, 34, 0.94);
-            backdrop-filter: blur(28px);
-            -webkit-backdrop-filter: blur(28px);
-            border: 1px solid rgba(255, 215, 230, 0.25);
-            border-radius: 20px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(244, 114, 182, 0.2);
-            max-width: 580px;
-            max-height: 88vh;
-            overflow-y: auto;
-            width: 100%;
-            padding: 24px;
-            position: relative;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255, 215, 230, 0.12);
-        }
-
-        .modal-header h3 {
-            font-family: 'Syne', sans-serif;
-            font-size: 17px;
-            font-weight: 700;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .modal-header h3 i {
-            width: 18px;
-            height: 18px;
-            color: var(--accent-rose);
-        }
-
-        .modal-close-btn {
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 4px;
-            border-radius: 6px;
-            transition: all 0.2s;
-        }
-
-        .modal-close-btn:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .format-options {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-
-        .format-card {
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-            padding: 14px 16px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1.5px solid rgba(255, 215, 230, 0.12);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .format-card:hover {
-            background: rgba(244, 114, 182, 0.09);
-            border-color: rgba(244, 114, 182, 0.45);
-        }
-
-        .format-card.selected {
-            background: rgba(244, 114, 182, 0.15);
-            border-color: var(--accent-rose);
-            box-shadow: 0 0 20px rgba(244, 114, 182, 0.25);
-        }
-
-        .format-radio {
-            margin-top: 3px;
-            accent-color: var(--accent-rose);
-            width: 16px;
-            height: 16px;
-        }
-
-        .format-info h4 {
-            font-family: 'Syne', sans-serif;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 3px;
-        }
-
-        .format-desc {
-            font-size: 11.5px;
-            color: #cbd5e1;
-            line-height: 1.4;
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .btn-cancel {
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #cbd5e1;
-            padding: 9px 18px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-cancel:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-        }
-
-        .btn-modal-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            border: none;
-            color: #ffffff;
-            padding: 9px 20px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-confirm-download {
-            background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
-            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
-        }
-
-        .btn-confirm-download:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.5);
-        }
-
-        .btn-confirm-print {
-            background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);
-            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
-        }
-
-        .btn-confirm-print:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.5);
-        }
-
-        .toast-notification {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(40px);
-            background: rgba(22, 16, 34, 0.95);
-            border: 1px solid rgba(255, 215, 230, 0.35);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(244, 114, 182, 0.3);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            color: #ffffff;
-            padding: 12px 24px;
-            border-radius: 12px;
-            font-size: 13px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            opacity: 0;
-            pointer-events: none;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 2000;
-        }
-
-        .toast-notification.active {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-            pointer-events: auto;
-        }
-
-        .toast-notification i {
-            color: #34d399;
-            width: 18px;
-            height: 18px;
-        }
-
-        /* ========================================================
-           MODAL LIGHTBOX EXPANDIDO PARA FOTO DE PERFIL (FUTURISTA & ELEGANTE)
-           ======================================================== */
-        .photo-lightbox-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(10, 6, 18, 0.78);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            padding: 20px;
-        }
-
-        .photo-lightbox-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .photo-lightbox-card {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(244, 114, 182, 0.08) 50%, rgba(168, 85, 247, 0.05) 100%);
-            border: 1px solid rgba(255, 215, 230, 0.35);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(244, 114, 182, 0.25), inset 0 0 20px rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border-radius: 28px;
-            padding: 32px 36px;
-            max-width: 440px;
-            width: 90%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            transform: scale(0.85) translateY(20px);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .photo-lightbox-overlay.active .photo-lightbox-card {
-            transform: scale(1) translateY(0);
-        }
-
-        .photo-lightbox-close {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
-
-        .photo-lightbox-close:hover {
-            background: rgba(244, 114, 182, 0.3);
-            border-color: rgba(251, 207, 232, 0.6);
-            transform: scale(1.08) rotate(90deg);
-        }
-
-        .photo-frame-halo {
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            padding: 6px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(244, 114, 182, 0.8) 50%, rgba(168, 85, 247, 0.8) 100%);
-            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), 0 0 35px rgba(244, 114, 182, 0.5);
-            position: relative;
-            margin-bottom: 22px;
-            animation: pulseHalo 4s ease-in-out infinite alternate;
-        }
-
-        @keyframes pulseHalo {
-            0% {
-                box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(244, 114, 182, 0.4);
-            }
-            100% {
-                box-shadow: 0 10px 45px rgba(0, 0, 0, 0.6), 0 0 45px rgba(168, 85, 247, 0.6), 0 0 20px rgba(56, 189, 248, 0.4);
-            }
-        }
-
-        .photo-frame-inner {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            overflow: hidden;
-            background: #150f22;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid rgba(255, 255, 255, 0.35);
-        }
-
-        .photo-frame-inner img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-        }
-
-        .photo-lightbox-name {
-            font-family: 'Syne', sans-serif;
-            font-size: 19px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 4px;
-            text-align: center;
-            letter-spacing: -0.01em;
-            background: linear-gradient(135deg, #ffffff 40%, #fbcfe8 80%, #f472b6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .photo-lightbox-title {
-            font-size: 11.5px;
-            font-weight: 500;
-            color: var(--accent-rose-soft);
-            text-align: center;
-            margin-bottom: 14px;
-            letter-spacing: 0.01em;
-        }
-
-        .photo-badge-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 5px 14px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 215, 230, 0.3);
-            border-radius: 20px;
-            font-size: 10.5px;
-            color: #e2e8f0;
-            backdrop-filter: blur(10px);
-        }
-
-        .photo-badge-status .status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #34d399;
-            box-shadow: 0 0 8px #34d399;
-        }
-
-        /* ========================================================
-           RESPONSIVE DESIGN (MÓVILES, TABLETS & COMPUTADORAS)
-           ======================================================== */
-        @media screen and (min-width: 993px) {
-            body {
-                padding: 40px 24px 70px 24px;
-            }
-
-            .cv-header {
-                padding: 26px 32px 24px 32px;
-            }
-
-            .header-content h1 {
-                font-size: 24px;
-            }
-
-            .header-content h2 {
-                font-size: 13px;
-                margin-bottom: 14px;
-            }
-
-            .contact-grid {
-                font-size: 11.2px;
-                gap: 7px 22px;
-            }
-
-            .section-title {
-                font-size: 13px;
-            }
-
-            .profile-text {
-                font-size: 11.6px;
-                line-height: 1.62;
-            }
-
-            .item-role {
-                font-size: 12.8px;
-            }
-
-            .item-company {
-                font-size: 11.5px;
-            }
-
-            .item-list li {
-                font-size: 11.2px;
-                line-height: 1.54;
-            }
-
-            .edu-degree {
-                font-size: 11.8px;
-            }
-
-            .edu-institution {
-                font-size: 10.4px;
-            }
-
-            .tag-pill {
-                font-size: 10.5px;
-                padding: 4px 10px;
-            }
-
-            .course-box {
-                font-size: 11px;
-            }
-
-            .ref-name {
-                font-size: 11.5px;
-            }
-
-            .ref-role {
-                font-size: 10px;
-            }
-
-            .ref-phone {
-                font-size: 10.2px;
-            }
-        }
-
-        @media screen and (max-width: 992px) {
-            body {
-                padding: 20px 14px 50px 14px;
-                height: auto;
-                min-height: 100vh;
-                overflow-x: hidden;
-                overflow-y: auto;
-            }
-
-            .cv-sheet {
-                width: 100%;
-                min-height: auto;
-                height: auto;
-                max-width: 820px;
-                border-radius: 18px;
-            }
-
-            .cv-body {
-                grid-template-columns: 1fr;
-                gap: 16px;
-                padding: 20px;
-                overflow: visible;
-            }
-
-            .col-main, .col-side {
-                gap: 16px;
-            }
-        }
-
-        @media screen and (max-width: 640px) {
-            body {
-                padding: 12px 10px 40px 10px;
-            }
-
-            .cv-header {
-                flex-direction: column;
-                text-align: center;
-                padding: 22px 16px 20px 16px;
-                gap: 16px;
-            }
-
-            .photo-container {
-                width: 96px;
-                height: 96px;
-            }
-
-            .header-content h1 {
-                font-size: 20px;
-            }
-
-            .header-content h2 {
-                font-size: 11.8px;
-                margin-bottom: 14px;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 7px;
-                text-align: left;
-                width: 100%;
-            }
-
-            .contact-item {
-                justify-content: flex-start;
-                padding: 7px 11px;
-                font-size: 10.8px;
-            }
-
-            .cv-body {
-                padding: 14px;
-                gap: 14px;
-            }
-
-            .glass-module {
-                padding: 14px 16px;
-                border-radius: 14px;
-            }
-
-            .section-title {
-                font-size: 12px;
-            }
-
-            .profile-text {
-                font-size: 11px;
-                line-height: 1.55;
-            }
-
-            .item-head {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 4px;
-            }
-
-            .item-period, .edu-year {
-                align-self: flex-start;
-            }
-
-            .item-role {
-                font-size: 12px;
-            }
-
-            .item-company {
-                font-size: 11px;
-            }
-
-            .item-list li {
-                font-size: 10.6px;
-                line-height: 1.48;
-            }
-
-            .edu-degree {
-                font-size: 11px;
-            }
-
-            .edu-institution {
-                font-size: 9.8px;
-            }
-
-            .ref-grid-2col {
-                grid-template-columns: 1fr;
-                gap: 8px;
-            }
-
-            .modal-glass-card {
-                padding: 20px 16px;
-                border-radius: 18px;
-            }
-
-            .modal-header h3 {
-                font-size: 15px;
-            }
-
-            .format-card {
-                padding: 12px 12px;
-                gap: 10px;
-            }
-
-            .format-info h4 {
-                font-size: 12.8px;
-            }
-
-            .format-desc {
-                font-size: 11px;
-            }
-
-            .modal-actions {
-                flex-direction: column-reverse;
-                width: 100%;
-                gap: 8px;
-            }
-
-            .btn-modal-action, .btn-cancel {
-                width: 100%;
-                justify-content: center;
-                padding: 11px 16px;
-            }
-
-            .photo-lightbox-card {
-                padding: 24px 18px;
-                border-radius: 20px;
-            }
-
-            .photo-frame-halo {
-                width: 200px;
-                height: 200px;
-                margin-bottom: 16px;
-            }
-
-            .photo-lightbox-name {
-                font-size: 17.5px;
-            }
-
-            .photo-lightbox-title {
-                font-size: 11.2px;
-            }
-        }
-
-        /* ========================================================
-           ARQUITECTURA DE IMPRESIÓN (PRINT CSS - TOTALMENTE INTACTA)
-           ======================================================== */
-        @page {
-            size: letter portrait;
-            margin: 0mm !important;
-        }
-
-        @media print {
-            html, body {
-                width: 215.9mm !important;
-                height: 279.4mm !important;
-                margin: 0mm !important;
-                padding: 0mm !important;
-                background: #ffffff !important;
-                background-color: #ffffff !important;
-                overflow: hidden !important;
-                font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-            }
-
-            .ambient-sphere,
-            .bottom-print-bar,
-            .modal-overlay,
-            .photo-lightbox-overlay,
-            .photo-expand-badge,
-            .toast-notification,
-            body::before {
-                display: none !important;
-            }
-
-            .cv-sheet {
-                width: 215.9mm !important;
-                height: 279.4mm !important;
-                max-height: 279.4mm !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                border: none !important;
-                border-radius: 0 !important;
-                box-shadow: none !important;
-                background: #ffffff !important;
-                backdrop-filter: none !important;
-                -webkit-backdrop-filter: none !important;
-                page-break-after: avoid !important;
-                page-break-before: avoid !important;
-                page-break-inside: avoid !important;
-                break-inside: avoid !important;
-                overflow: hidden !important;
-            }
-
-            .cv-sheet::before {
-                display: none !important;
-            }
-
-            /* 1. FORMATO ATS / HARVARD */
-            body.print-mode-ats {
-                color: #000000 !important;
-            }
-
-            body.print-mode-ats .cv-sheet {
-                background: #ffffff !important;
-                padding: 0 !important;
-            }
-
-            body.print-mode-ats .cv-header {
-                background: transparent !important;
-                color: #000000 !important;
-                padding: 16px 28px 10px 28px !important;
-                border-bottom: 2px solid #000000 !important;
-                display: block !important;
-                text-align: center !important;
-            }
-
-            body.print-mode-ats .photo-container,
-            body.print-mode-ats .sensitive-data {
-                display: none !important;
-            }
-
-            body.print-mode-ats .header-content h1 {
-                background: none !important;
-                -webkit-text-fill-color: #000000 !important;
-                color: #000000 !important;
-                font-size: 19px !important;
-                font-weight: 700 !important;
-                margin-bottom: 3px !important;
-                font-family: 'Inter', sans-serif !important;
-            }
-
-            body.print-mode-ats .header-content h2 {
-                color: #222222 !important;
-                font-size: 11px !important;
-                font-weight: 600 !important;
-                margin-bottom: 7px !important;
-            }
-
-            body.print-mode-ats .contact-grid {
-                display: flex !important;
-                flex-wrap: wrap !important;
-                justify-content: center !important;
-                gap: 4px 16px !important;
-            }
-
-            body.print-mode-ats .contact-item {
-                color: #333333 !important;
-                font-size: 10px !important;
-                background: transparent !important;
-                border: none !important;
-                padding: 0 !important;
-                border-radius: 0 !important;
-                box-shadow: none !important;
-            }
-
-            body.print-mode-ats .contact-item strong {
-                color: #000000 !important;
-            }
-
-            body.print-mode-ats .cv-icon {
-                display: none !important;
-            }
-
-            body.print-mode-ats .cv-body {
-                display: block !important;
-                background: #ffffff !important;
-                height: auto !important;
-                padding: 12px 28px !important;
-            }
-
-            body.print-mode-ats .col-main,
-            body.print-mode-ats .col-side {
-                display: block !important;
-                padding: 0 !important;
-                border: none !important;
-                background: transparent !important;
-            }
-
-            body.print-mode-ats .glass-module {
-                background: transparent !important;
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                margin-bottom: 11px !important;
-                backdrop-filter: none !important;
-                -webkit-backdrop-filter: none !important;
-                border-radius: 0 !important;
-            }
-
-            body.print-mode-ats .glass-module::before {
-                display: none !important;
-            }
-
-            body.print-mode-ats .section-header {
-                border-bottom: 1.5px solid #000000 !important;
-                padding-bottom: 2px !important;
-                margin-bottom: 5px !important;
-                display: block !important;
-            }
-
-            body.print-mode-ats .section-icon-badge {
-                display: none !important;
-            }
-
-            body.print-mode-ats .section-title {
-                color: #000000 !important;
-                font-size: 11px !important;
-                font-weight: 700 !important;
-                font-family: 'Inter', sans-serif !important;
-            }
-
-            body.print-mode-ats .profile-text {
-                font-size: 10.2px !important;
-                line-height: 1.48 !important;
-                color: #111111 !important;
-            }
-
-            body.print-mode-ats .profile-highlight {
-                background: transparent !important;
-                border: none !important;
-                color: #000000 !important;
-                padding: 0 !important;
-                font-weight: 700 !important;
-            }
-
-            body.print-mode-ats .item-head .item-role,
-            body.print-mode-ats .edu-degree,
-            body.print-mode-ats .ref-name {
-                color: #000000 !important;
-                font-weight: 700 !important;
-                font-size: 10.6px !important;
-            }
-
-            body.print-mode-ats .item-period,
-            body.print-mode-ats .edu-year {
-                background: transparent !important;
-                border: none !important;
-                color: #444444 !important;
-                padding: 0 !important;
-                font-weight: 600 !important;
-                font-size: 9.6px !important;
-            }
-
-            body.print-mode-ats .item-company {
-                color: #222222 !important;
-                font-weight: 600 !important;
-                font-size: 10px !important;
-                margin-bottom: 4px !important;
-            }
-
-            body.print-mode-ats .item-company span.subnote,
-            body.print-mode-ats .edu-institution,
-            body.print-mode-ats .ref-role {
-                color: #555555 !important;
-                font-size: 9.2px !important;
-            }
-
-            body.print-mode-ats .item-list {
-                gap: 4px !important;
-            }
-
-            body.print-mode-ats .item-list li {
-                color: #111111 !important;
-                font-size: 10px !important;
-                line-height: 1.42 !important;
-            }
-
-            body.print-mode-ats .item-list li strong {
-                color: #000000 !important;
-            }
-
-            body.print-mode-ats .edu-grid {
-                gap: 4.5px !important;
-            }
-
-            body.print-mode-ats .edu-card-sub {
-                padding-bottom: 3px !important;
-                border-bottom: 1px dotted #cccccc !important;
-            }
-
-            body.print-mode-ats .skills-container {
-                gap: 5px !important;
-            }
-
-            body.print-mode-ats .skill-subgroup-title,
-            body.print-mode-ats .ref-group-title {
-                color: #000000 !important;
-                font-weight: 700 !important;
-                font-size: 9.8px !important;
-                margin-bottom: 2px !important;
-            }
-
-            body.print-mode-ats .tag-pill {
-                background: transparent !important;
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                color: #111111 !important;
-                font-size: 9.6px !important;
-            }
-
-            body.print-mode-ats .tag-pill:not(:last-child)::after {
-                content: " • ";
-                color: #666666;
-            }
-
-            body.print-mode-ats .course-box {
-                color: #111111 !important;
-                font-size: 9.8px !important;
-                line-height: 1.42 !important;
-            }
-
-            body.print-mode-ats .course-box strong {
-                color: #000000 !important;
-            }
-
-            body.print-mode-ats .ref-section-content {
-                gap: 5px !important;
-            }
-
-            body.print-mode-ats .ref-grid-2col {
-                grid-template-columns: repeat(2, 1fr) !important;
-                gap: 3px 14px !important;
-            }
-
-            body.print-mode-ats .ref-card-compact {
-                background: transparent !important;
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                border-radius: 0 !important;
-            }
-
-            body.print-mode-ats .ref-phone {
-                color: #000000 !important;
-                font-weight: 600 !important;
-                font-size: 9.2px !important;
-            }
-
-            /* 2. FORMATO EJECUTIVO / CORPORATIVO MODERNO */
-            body.print-mode-executive .cv-sheet {
-                background: #ffffff !important;
-            }
-
-            body.print-mode-executive .cv-header {
-                background: #0f172a !important;
-                padding: 18px 24px 16px 24px !important;
-                border-bottom: 3px solid #0284c7 !important;
-            }
-
-            body.print-mode-executive .photo-container {
-                display: flex !important;
-                border: 2px solid #ffffff !important;
-                box-shadow: none !important;
-                background: transparent !important;
-                width: 90px !important;
-                height: 90px !important;
-            }
-
-            body.print-mode-executive .header-content h1 {
-                background: none !important;
-                -webkit-text-fill-color: #ffffff !important;
-                color: #ffffff !important;
-                font-size: 19.5px !important;
-            }
-
-            body.print-mode-executive .header-content h2 {
-                color: #93c5fd !important;
-                font-size: 11px !important;
-            }
-
-            body.print-mode-executive .contact-grid {
-                color: #e2e8f0 !important;
-                gap: 4px 14px !important;
-            }
-
-            body.print-mode-executive .contact-item {
-                background: rgba(255, 255, 255, 0.08) !important;
-                border: 1px solid rgba(255, 255, 255, 0.15) !important;
-                color: #ffffff !important;
-                padding: 3px 7px !important;
-                font-size: 9.6px !important;
-            }
-
-            body.print-mode-executive .contact-item strong {
-                color: #ffffff !important;
-            }
-
-            body.print-mode-executive .contact-item .cv-icon {
-                color: #38bdf8 !important;
-                width: 10px !important;
-                height: 10px !important;
-                min-width: 10px !important;
-                min-height: 10px !important;
-            }
-
-            body.print-mode-executive .cv-body {
-                background: #ffffff !important;
-                padding: 16px 20px 20px 20px !important;
-                gap: 16px !important;
-                grid-template-columns: 58% 42% !important;
-            }
-
-            body.print-mode-executive .col-main {
-                border-right: 1px solid #e2e8f0 !important;
-                padding-right: 14px !important;
-                gap: 14px !important;
-            }
-
-            body.print-mode-executive .col-side {
-                background: #f8fafc !important;
-                padding: 12px 12px !important;
-                border-radius: 8px !important;
-                gap: 14px !important;
-            }
-
-            body.print-mode-executive .glass-module {
-                background: #ffffff !important;
-                border: 1px solid #e2e8f0 !important;
-                box-shadow: none !important;
-                backdrop-filter: none !important;
-                -webkit-backdrop-filter: none !important;
-                padding: 11px 13px !important;
-                border-radius: 8px !important;
-            }
-
-            body.print-mode-executive .glass-module::before {
-                display: none !important;
-            }
-
-            body.print-mode-executive .section-header {
-                border-bottom: 2px solid #0284c7 !important;
-                padding-bottom: 3px !important;
-                margin-bottom: 8px !important;
-            }
-
-            body.print-mode-executive .section-icon-badge {
-                width: 18px !important;
-                height: 18px !important;
-                background: #e0f2fe !important;
-                border: 1px solid #bae6fd !important;
-                box-shadow: none !important;
-                border-radius: 4px !important;
-            }
-
-            body.print-mode-executive .section-icon-badge .cv-icon {
-                color: #0284c7 !important;
-                width: 10px !important;
-                height: 10px !important;
-                min-width: 10px !important;
-                min-height: 10px !important;
-            }
-
-            body.print-mode-executive .section-title {
-                color: #0f172a !important;
-                font-weight: 700 !important;
-                font-size: 11px !important;
-            }
-
-            body.print-mode-executive .profile-text {
-                color: #334155 !important;
-                font-size: 10.3px !important;
-                line-height: 1.5 !important;
-            }
-
-            body.print-mode-executive .profile-highlight {
-                color: #0f172a !important;
-                background: transparent !important;
-                border: none !important;
-                font-weight: 700 !important;
-            }
-
-            body.print-mode-executive .item-head .item-role,
-            body.print-mode-executive .edu-degree,
-            body.print-mode-executive .ref-name {
-                color: #0f172a !important;
-                font-weight: 700 !important;
-                font-size: 10.6px !important;
-            }
-
-            body.print-mode-executive .item-company {
-                color: #0284c7 !important;
-                font-weight: 600 !important;
-                font-size: 9.8px !important;
-            }
-
-            body.print-mode-executive .item-company span.subnote,
-            body.print-mode-executive .edu-institution,
-            body.print-mode-executive .ref-role {
-                color: #64748b !important;
-                font-size: 9px !important;
-            }
-
-            body.print-mode-executive .item-period {
-                background: #eff6ff !important;
-                border: 1px solid #bfdbfe !important;
-                color: #1d4ed8 !important;
-                font-weight: 600 !important;
-                font-size: 8.8px !important;
-                padding: 1.5px 6px !important;
-            }
-
-            body.print-mode-executive .edu-year {
-                color: #0284c7 !important;
-                font-weight: 600 !important;
-                font-size: 8.8px !important;
-            }
-
-            body.print-mode-executive .item-list {
-                gap: 5px !important;
-            }
-
-            body.print-mode-executive .item-list li {
-                color: #334155 !important;
-                font-size: 9.8px !important;
-                line-height: 1.44 !important;
-            }
-
-            body.print-mode-executive .item-list li strong {
-                color: #0f172a !important;
-            }
-
-            body.print-mode-executive .skill-subgroup-title,
-            body.print-mode-executive .ref-group-title {
-                color: #0f172a !important;
-                font-weight: 700 !important;
-                font-size: 9.2px !important;
-            }
-
-            body.print-mode-executive .tag-pill {
-                background: #f1f5f9 !important;
-                border: 1px solid #cbd5e1 !important;
-                box-shadow: none !important;
-                color: #1e293b !important;
-                font-weight: 600 !important;
-                font-size: 8.8px !important;
-                padding: 2.5px 7px !important;
-            }
-
-            body.print-mode-executive .course-box {
-                color: #334155 !important;
-                font-size: 9.6px !important;
-                line-height: 1.45 !important;
-            }
-
-            body.print-mode-executive .course-box strong {
-                color: #0284c7 !important;
-            }
-
-            body.print-mode-executive .ref-card-compact {
-                background: #ffffff !important;
-                border: 1px solid #e2e8f0 !important;
-                box-shadow: none !important;
-                padding: 4.5px 7px !important;
-                border-radius: 5px !important;
-            }
-
-            body.print-mode-executive .ref-phone {
-                color: #0284c7 !important;
-                font-weight: 600 !important;
-                font-size: 8.8px !important;
-            }
-
-            body.print-mode-executive .ref-phone .cv-icon {
-                color: #0284c7 !important;
-                width: 9.5px !important;
-                height: 9.5px !important;
-                min-width: 9.5px !important;
-                min-height: 9.5px !important;
-            }
-
-            /* 3. FORMATO CREATIVO / PORTAFOLIO MODERNO (COLORIMETRÍA ARMONIOSA EN PAPEL BLANCO) */
-            body.print-mode-creative .cv-sheet {
-                background: #ffffff !important;
-                border: 1px solid #e2e8f0 !important;
-                border-top: 3.5px solid #be185d !important;
-                border-radius: 0 !important;
-            }
-
-            body.print-mode-creative .cv-header {
-                background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 60%, #faf5ff 100%) !important;
-                color: #0f172a !important;
-                border-bottom: 1.5px solid #f472b6 !important;
-                padding: 18px 24px 16px 24px !important;
-            }
-
-            body.print-mode-creative .photo-container {
-                display: flex !important;
-                border: 2px solid #db2777 !important;
-                box-shadow: none !important;
-                background: #ffffff !important;
-                width: 86px !important;
-                height: 86px !important;
-            }
-
-            body.print-mode-creative .header-content h1 {
-                background: none !important;
-                -webkit-text-fill-color: #831843 !important;
-                color: #831843 !important;
-                font-size: 19px !important;
-                font-weight: 700 !important;
-            }
-
-            body.print-mode-creative .header-content h2 {
-                color: #9d174d !important;
-                font-size: 11px !important;
-                font-weight: 600 !important;
-            }
-
-            body.print-mode-creative .contact-grid {
-                color: #334155 !important;
-                gap: 4px 14px !important;
-            }
-
-            body.print-mode-creative .contact-item {
-                background: rgba(255, 255, 255, 0.85) !important;
-                border: 1px solid #fbcfe8 !important;
-                color: #1e293b !important;
-                padding: 3px 7px !important;
-                font-size: 9.6px !important;
-            }
-
-            body.print-mode-creative .contact-item strong {
-                color: #831843 !important;
-            }
-
-            body.print-mode-creative .contact-item .cv-icon {
-                color: #be185d !important;
-                width: 9.5px !important;
-                height: 9.5px !important;
-                min-width: 9.5px !important;
-                min-height: 9.5px !important;
-            }
-
-            body.print-mode-creative .cv-body {
-                background: #ffffff !important;
-                padding: 16px 20px 20px 20px !important;
-                gap: 16px !important;
-                grid-template-columns: 58% 42% !important;
-            }
-
-            body.print-mode-creative .col-main {
-                border-right: 1px solid #f1f5f9 !important;
-                padding-right: 14px !important;
-                gap: 14px !important;
-            }
-
-            body.print-mode-creative .col-side {
-                background: #ffffff !important;
-                padding: 0 !important;
-                gap: 14px !important;
-            }
-
-            body.print-mode-creative .glass-module {
-                background: #fffdfd !important;
-                border: 1px solid #fce7f3 !important;
-                box-shadow: none !important;
-                backdrop-filter: none !important;
-                -webkit-backdrop-filter: none !important;
-                padding: 11px 13px !important;
-                border-radius: 6px !important;
-            }
-
-            body.print-mode-creative .glass-module::before {
-                display: none !important;
-            }
-
-            body.print-mode-creative .section-header {
-                border-bottom: 1.5px solid #db2777 !important;
-                padding-bottom: 3px !important;
-                margin-bottom: 8px !important;
-            }
-
-            body.print-mode-creative .section-icon-badge {
-                width: 18px !important;
-                height: 18px !important;
-                background: #fdf2f8 !important;
-                border: 1px solid #fbcfe8 !important;
-                box-shadow: none !important;
-            }
-
-            body.print-mode-creative .section-icon-badge .cv-icon {
-                color: #db2777 !important;
-                width: 9.5px !important;
-                height: 9.5px !important;
-                min-width: 9.5px !important;
-                min-height: 9.5px !important;
-            }
-
-            body.print-mode-creative .section-title {
-                color: #831843 !important;
-                font-size: 11px !important;
-                font-weight: 700 !important;
-            }
-
-            body.print-mode-creative .profile-text,
-            body.print-mode-creative .item-list li,
-            body.print-mode-creative .course-box {
-                color: #334155 !important;
-                font-size: 10px !important;
-                line-height: 1.46 !important;
-            }
-
-            body.print-mode-creative .profile-highlight {
-                color: #831843 !important;
-                background: #fdf2f8 !important;
-                border-bottom: 1px solid #fbcfe8 !important;
-                font-weight: 600 !important;
-            }
-
-            body.print-mode-creative .item-role,
-            body.print-mode-creative .edu-degree,
-            body.print-mode-creative .ref-name {
-                color: #0f172a !important;
-                font-size: 10.6px !important;
-                font-weight: 700 !important;
-            }
-
-            body.print-mode-creative .item-company {
-                color: #9d174d !important;
-                font-size: 9.8px !important;
-                font-weight: 600 !important;
-            }
-
-            body.print-mode-creative .item-company span.subnote,
-            body.print-mode-creative .edu-institution,
-            body.print-mode-creative .ref-role {
-                color: #64748b !important;
-                font-size: 9px !important;
-            }
-
-            body.print-mode-creative .item-period,
-            body.print-mode-creative .edu-year {
-                color: #9d174d !important;
-                background: #fdf2f8 !important;
-                border: 1px solid #fbcfe8 !important;
-                font-size: 8.8px !important;
-                padding: 1.5px 6px !important;
-                font-weight: 600 !important;
-            }
-
-            body.print-mode-creative .tag-pill {
-                background: #fdf2f8 !important;
-                border: 1px solid #fbcfe8 !important;
-                color: #831843 !important;
-                font-size: 8.8px !important;
-                font-weight: 600 !important;
-                padding: 2.5px 7px !important;
-            }
-
-            body.print-mode-creative .course-box strong {
-                color: #9d174d !important;
-            }
-
-            body.print-mode-creative .ref-card-compact {
-                background: #ffffff !important;
-                border: 1px solid #fce7f3 !important;
-                padding: 4.5px 7px !important;
-                border-radius: 5px !important;
-            }
-
-            body.print-mode-creative .ref-phone {
-                color: #be185d !important;
-                font-weight: 600 !important;
-                font-size: 8.8px !important;
-            }
-
-            body.print-mode-creative .ref-phone .cv-icon {
-                color: #be185d !important;
-                width: 9.5px !important;
-                height: 9.5px !important;
-                min-width: 9.5px !important;
-                min-height: 9.5px !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoja de Vida — Daniela Alejandra Jiménez Mora | Gestión Administrativa &amp; Salud</title>
+  <meta name="description" content="Hoja de Vida de Daniela Alejandra Jiménez Mora. Tecnóloga en Gestión Administrativa del SENA y estudiante de Administración de Empresas en UNIMINUTO. Experiencia en laboratorio clínico, medicina prepagada y atención digital.">
+  <meta name="author" content="Daniela Alejandra Jiménez Mora">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Meta etiquetas para precargas en Redes Sociales -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Daniela Alejandra Jiménez Mora - CV">
+  <meta property="og:title" content="Daniela Alejandra Jiménez Mora">
+  <meta property="og:description" content="Tecnóloga en Gestión Administrativa | Estudiante de Administración de Empresas. Experiencia en Laboratorio Clínico, Medicina Prepagada y Servicio al Usuario.">
+  <meta property="og:image" content="img/og-preview.jpg">
+  <meta property="og:image:secure_url" content="img/og-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="680">
+  <meta property="og:image:height" content="680">
+  <meta property="og:locale" content="es_CO">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Daniela Alejandra Jiménez Mora">
+  <meta name="twitter:description" content="Tecnóloga en Gestión Administrativa | Estudiante de Administración de Empresas.">
+  <meta name="twitter:image" content="img/og-preview.jpg">
+
+  <link rel="preload" href="img/foto-perfil.jpg" as="image">
+
+  <!-- Editorial Cream & Espresso Design System (Tailwind + Tokens) -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#A6331B',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#C84B31',
+            'light-on-primary-container': '#FFFBFF',
+            'light-secondary': '#196A5D',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#A6F1E0',
+            'light-on-secondary-container': '#227063',
+            'light-tertiary': '#00647D',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#007F9D',
+            'light-on-tertiary-container': '#FAFDFF',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FFF8F6',
+            'light-on-background': '#261813',
+            'light-surface': '#FFF8F6',
+            'light-surface-dim': '#EED5CB',
+            'light-surface-bright': '#FFF8F6',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#FFF1EC',
+            'light-surface-container': '#FFE9E1',
+            'light-surface-container-high': '#FDE3D9',
+            'light-surface-container-highest': '#F7DDD3',
+            'light-on-surface': '#261813',
+            'light-surface-variant': '#FDDBD4',
+            'light-on-surface-variant': '#58413C',
+            'light-outline': '#8C716B',
+            'light-outline-variant': '#E0BFB9',
+            'light-inverse-surface': '#3C2D26',
+            'light-inverse-on-surface': '#FFEDE7',
+            'light-inverse-primary': '#FFB4A4',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '56px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Crimson Pro"', 'serif'],
+            'headline': ['"Crimson Pro"', 'serif'],
+            'title': ['"Commissioner"', 'sans-serif'],
+            'body': ['"Commissioner"', 'sans-serif'],
+            'label': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1px', fontWeight: '600' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '500' }],
+            'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+            'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '240ms',
+            'surface-exit': '160ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+
+  <!-- Generación PDF ATS vectorial y fallback visual -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Modal & Lightbox (tonal editorial sin glassmorphism/blur) */
+    .editorial-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(38, 24, 19, 0.58);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .editorial-overlay.active {
+      display: flex;
+    }
+    .format-card {
+      border: 1.5px solid #E0BFB9;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 120ms ease-out, background-color 120ms ease-out;
+    }
+    .format-card:hover {
+      background: #FFF1EC;
+      border-color: #A6331B;
+    }
+    .format-card.selected {
+      background: #FFE9E1;
+      border-color: #A6331B;
+    }
+
+    /* Notificación editorial */
+    .editorial-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #3C2D26;
+      color: #FFEDE7;
+      border: 1px solid #8C716B;
+      border-radius: 9999px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1200;
+      transition: opacity 160ms ease-out, transform 160ms ease-out;
+    }
+    .editorial-toast.active {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Impresión Carta */
+    @page {
+      size: letter portrait;
+      margin: 12mm;
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      header,
+      footer,
+      .no-print,
+      .editorial-overlay,
+      .editorial-toast {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        gap: 16px !important;
+        max-width: 100% !important;
+      }
+      section {
+        padding-bottom: 12px !important;
+      }
+      body.print-mode-ats .photo-trigger,
+      body.print-mode-ats .sensitive-data,
+      body.print-mode-ats .highlights-strip,
+      body.print-mode-ats .cta-card,
+      body.print-mode-ats .exp-filters {
+        display: none !important;
+      }
+      body.print-mode-ats * {
+        background: transparent !important;
+        color: #111111 !important;
+        border-color: #CCCCCC !important;
+        box-shadow: none !important;
+      }
+      body.print-mode-executive aside,
+      body.print-mode-creative aside {
+        break-inside: avoid;
+      }
+    }
+  </style>
 </head>
-<body class="print-mode-executive">
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary selection:text-light-on-primary print-mode-executive">
+  <div class="min-h-screen flex flex-col">
 
-    <!-- LUCES ORBE VOLUMÉTRICAS DE FONDO (FEMENINA SOFISTICADA: ORO ROSA, AMATISTA Y TURQUESA HIELO) -->
-    <div class="ambient-sphere sphere-1"></div>
-    <div class="ambient-sphere sphere-2"></div>
-    <div class="ambient-sphere sphere-3"></div>
+    <!-- Editorial Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#inicio" class="inline-flex items-center gap-gutter-sm group">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-title-md">DJ</span>
+          <div class="hidden sm:flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface">Daniela Jiménez</span>
+            <span class="font-label text-label-md text-light-on-surface-variant">Villavicencio, CO</span>
+          </div>
+        </a>
 
-    <!-- HOJA EXACTA DE CRISTAL (TAMAÑO CARTA: 215.9mm x 279.4mm) -->
-    <main class="cv-sheet">
+        <nav aria-label="Secciones del currículum" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#perfil" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Perfil</a>
+          <a href="#experiencia" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Experiencia</a>
+          <a href="#formacion" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Formación</a>
+          <a href="#competencias" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Competencias</a>
+          <a href="#referencias" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">Referencias</a>
+        </nav>
 
-        <!-- 1. ENCABEZADO Y CONTACTO -->
-        <header class="cv-header">
-            <div class="photo-container" onclick="openPhotoLightbox()" role="button" tabindex="0" title="Ver foto en tamaño completo">
-                <div class="photo-wrapper">
-                    <img src="img/foto-perfil.jpg" 
-                         alt="Foto de Daniela Alejandra Jiménez Mora" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <span class="photo-fallback">DJ</span>
-                </div>
-                <div class="photo-expand-badge" aria-hidden="true">
-                    <i data-lucide="maximize-2"></i>
-                </div>
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Toggle Vista General / Perfil Remoto -->
+          <button id="profileModeToggle" type="button" onclick="toggleRemoteViewMode()" aria-pressed="false" title="Alternar entre CV General y Perfil Remoto Administrativo" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-sm transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">laptop_mac</span>
+            <span id="profileModeToggleLabel" class="font-body text-label-lg">Perfil Remoto</span>
+          </button>
+
+          <!-- Botón Imprimir / Descargar PDF ATS -->
+          <button type="button" onclick="openPrintModal()" aria-label="Opciones de impresión y PDF" title="Imprimir o descargar PDF" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container hover:border-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">print</span>
+          </button>
+
+          <!-- Copiar correo -->
+          <button id="copy-email-btn" type="button" aria-label="Copiar correo electrónico" title="Copiar correo electrónico" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+          </button>
+
+          <!-- Contactar -->
+          <a href="mailto:moraalejita112515@gmail.com" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span class="hidden sm:inline font-body text-label-lg">Contactar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Editorial Canvas -->
+    <main id="inicio" class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-section">
+
+      <!-- Masthead / Hero Section -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start border-b border-light-outline-variant pb-section">
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- Foto editorial clicable -->
+            <button type="button" onclick="openPhotoLightbox()" title="Ver fotografía en tamaño completo" class="photo-trigger relative w-20 h-20 rounded-full overflow-hidden border-2 border-light-primary bg-light-surface-container shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <img src="img/foto-perfil.jpg" alt="Foto de Daniela Alejandra Jiménez Mora" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <span class="hidden w-full h-full items-center justify-center font-headline text-headline-md text-light-primary">DJ</span>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="availabilityBadge" class="inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs">
+                <span id="availabilityBadgeText" class="font-label text-label-md">Disponible · Gestión Administrativa &amp; Salud</span>
+              </span>
+              <span class="sensitive-data font-label text-label-md text-light-on-surface-variant tabular-nums">C.C. 1.006.772.715</span>
             </div>
+          </div>
 
-            <div class="header-content">
-                <h1>Daniela Alejandra Jiménez Mora</h1>
-                <h2>Tecnóloga en Gestión Administrativa | Estudiante de Administración de Empresas</h2>
-                
-                <div class="contact-grid">
-                    <div class="contact-item sensitive-data">
-                        <i data-lucide="id-card" class="cv-icon"></i>
-                        <span><strong>C.C.:</strong> 1.006.772.715 de Villavicencio, Meta</span>
-                    </div>
-                    <div class="contact-item">
-                        <i data-lucide="phone" class="cv-icon"></i>
-                        <span><strong>Celular:</strong> 321 984 2952</span>
-                    </div>
-                    <div class="contact-item sensitive-data">
-                        <i data-lucide="calendar" class="cv-icon"></i>
-                        <span><strong>Fecha de Nacimiento:</strong> 14 de enero de 2002</span>
-                    </div>
-                    <div class="contact-item">
-                        <i data-lucide="mail" class="cv-icon"></i>
-                        <span><strong>Correo:</strong> moraalejita112515@gmail.com</span>
-                    </div>
-                    <div class="contact-item">
-                        <i data-lucide="map-pin" class="cv-icon"></i>
-                        <span><strong>Ubicación:</strong> Villavicencio, Meta, Colombia</span>
-                    </div>
-                    <div class="contact-item sensitive-data">
-                        <i data-lucide="user-check" class="cv-icon"></i>
-                        <span><strong>Estado Civil:</strong> Soltera</span>
-                    </div>
-                </div>
-            </div>
-        </header>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Daniela Alejandra Jiménez Mora
+          </h1>
 
-        <!-- CUERPO DE 2 COLUMNAS (58% / 42%) CON DISTRIBUCIÓN EQUILIBRADA -->
-        <div class="cv-body">
+          <p id="heroSubtitle" class="font-headline text-headline-md text-light-primary text-pretty">
+            Tecnóloga en Gestión Administrativa &amp; Estudiante de Administración de Empresas
+          </p>
 
-            <!-- ==============================================
-                 COLUMNA IZQUIERDA (58%): PERFIL, EXPERIENCIA, ESTUDIOS
-                 ============================================== -->
-            <div class="col-main">
+          <p id="perfil" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Tecnóloga en Gestión Administrativa del SENA y estudiante profesional de Administración de Empresas en UNIMINUTO, con más de 4 años de experiencia continua en el sector administrativo y de servicios de salud. Especializada en atención presencial y digital al usuario (WhatsApp corporativo), gestión y validación de autorizaciones en plataformas de medicina prepagada, y organización integral de archivo clínico y administrativo. Profesional organizada, resolutiva y con alta estabilidad laboral.
+          </p>
 
-                <!-- 2. PERFIL PROFESIONAL -->
-                <section class="glass-module">
-                    <div class="section-header">
-                        <div class="section-icon-badge">
-                            <i data-lucide="user" class="cv-icon"></i>
-                        </div>
-                        <h3 class="section-title">Perfil Profesional</h3>
-                    </div>
-                    <p class="profile-text">
-                        <span class="profile-highlight">Tecnóloga en Gestión Administrativa del SENA</span> y estudiante profesional de <span class="profile-highlight">Administración de Empresas</span>, con más de 4 años de experiencia continua en el sector administrativo y de servicios de salud desempeñándome como Auxiliar Administrativa y Auxiliar de Recepción. Especializada en atención presencial y digital al usuario (WhatsApp corporativo), gestión y validación de autorizaciones en plataformas de medicina prepagada, y organización integral de archivo clínico y administrativo. Profesional organizada, resolutiva y con alta estabilidad laboral, capaz de liderar procesos, trabajar en equipo y solucionar problemas rápidamente.
-                    </p>
-                </section>
+          <div class="no-print flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <button type="button" onclick="openPrintModal()" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span class="font-body text-label-lg">Descargar CV (PDF / ATS)</span>
+            </button>
 
-                <!-- 3. EXPERIENCIA LABORAL -->
-                <section class="glass-module">
-                    <div class="section-header">
-                        <div class="section-icon-badge">
-                            <i data-lucide="briefcase" class="cv-icon"></i>
-                        </div>
-                        <h3 class="section-title">Experiencia Laboral</h3>
-                    </div>
-
-                    <div class="timeline-card">
-                        <div class="item-head">
-                            <span class="item-role">Auxiliar Administrativa y Auxiliar de Recepción</span>
-                            <span class="item-period">Sep. 2022 – Actualidad (2026)</span>
-                        </div>
-                        <div class="item-company">
-                            Laboratorio Clínico Martha Dussan — Villavicencio, Meta
-                            <span class="subnote">(Etapa práctica SENA: Sep. 2022 – Feb. 2023 | Vinculación continua: 2023 – 2026)</span>
-                        </div>
-                        <ul class="item-list">
-                            <li>
-                                <strong>• Recepción y Atención al Usuario:</strong> Recepción presencial de pacientes y servicio al cliente por medio de WhatsApp corporativo (orientación de exámenes, agendamiento, cotizaciones y entrega de resultados).
-                            </li>
-                            <li>
-                                <strong>• Gestión de Medicina Prepagada:</strong> Tramitación, validación y gestión de autorizaciones médicas en plataformas digitales de medicina prepagada y aseguradoras.
-                            </li>
-                            <li>
-                                <strong>• Gestión Administrativa y Archivo:</strong> Apoyo administrativo operativo, organización, clasificación y control de archivo físico y digital.
-                            </li>
-                        </ul>
-                    </div>
-                </section>
-
-                <!-- 4. FORMACIÓN ACADÉMICA -->
-                <section class="glass-module module-grow">
-                    <div class="section-header">
-                        <div class="section-icon-badge">
-                            <i data-lucide="graduation-cap" class="cv-icon"></i>
-                        </div>
-                        <h3 class="section-title">Formación Académica</h3>
-                    </div>
-
-                    <div class="edu-grid">
-                        <div class="edu-card-sub">
-                            <div class="edu-head">
-                                <span class="edu-degree">Administración de Empresas (Pregrado Profesional)</span>
-                                <span class="edu-year">2025 – En curso</span>
-                            </div>
-                            <div class="edu-institution">Corporación Universitaria Minuto de Dios (UNIMINUTO) – Villavicencio, Meta</div>
-                        </div>
-
-                        <div class="edu-card-sub">
-                            <div class="edu-head">
-                                <span class="edu-degree">Tecnóloga en Gestión Administrativa</span>
-                                <span class="edu-year">Graduada en 2023</span>
-                            </div>
-                            <div class="edu-institution">SENA - CISM | Etapa lectiva: Mar. 01/2021 – Sep. 01/2022 | Etapa práctica: Sep. 02/2022 – Feb. 28/2023 – Villavicencio, Meta</div>
-                        </div>
-
-                        <div class="edu-card-sub">
-                            <div class="edu-head">
-                                <span class="edu-degree">Técnico en Operación de Eventos</span>
-                                <span class="edu-year">Graduada en 2019</span>
-                            </div>
-                            <div class="edu-institution">SENA - CISM – Restrepo, Meta</div>
-                        </div>
-
-                        <div class="edu-card-sub">
-                            <div class="edu-head">
-                                <span class="edu-degree">Bachiller Técnico – Especialidad: Operación de Eventos</span>
-                                <span class="edu-year">Graduada en 2019</span>
-                            </div>
-                            <div class="edu-institution">Institución Educativa Francisco Torres León (Puente Amarillo) – Restrepo, Meta</div>
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-
-            <!-- ==============================================
-                 COLUMNA DERECHA (42%): HABILIDADES, CURSOS, REFERENCIAS
-                 ============================================== -->
-            <div class="col-side">
-
-                <!-- 5. HABILIDADES Y COMPETENCIAS -->
-                <section class="glass-module">
-                    <div class="section-header">
-                        <div class="section-icon-badge">
-                            <i data-lucide="check-square" class="cv-icon"></i>
-                        </div>
-                        <h3 class="section-title">Habilidades</h3>
-                    </div>
-
-                    <div class="skills-container">
-                        <div>
-                            <div class="skill-subgroup-title">Competencias Técnicas</div>
-                            <div class="skill-tags">
-                                <span class="tag-pill">Auxiliar de Recepción</span>
-                                <span class="tag-pill">Medicina Prepagada</span>
-                                <span class="tag-pill">WhatsApp Corporativo</span>
-                                <span class="tag-pill">Organización de Archivo</span>
-                                <span class="tag-pill">Operación de Eventos</span>
-                                <span class="tag-pill">Excel Básico</span>
-                                <span class="tag-pill">Paquete Office</span>
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="skill-subgroup-title">Habilidades Blandas</div>
-                            <div class="skill-tags">
-                                <span class="tag-pill">Liderazgo</span>
-                                <span class="tag-pill">Solución Rápida de Problemas</span>
-                                <span class="tag-pill">Trabajo en Equipo</span>
-                                <span class="tag-pill">Organización</span>
-                                <span class="tag-pill">Responsabilidad</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- EDUCACIÓN CONTINUA -->
-                <section class="glass-module">
-                    <div class="section-header">
-                        <div class="section-icon-badge">
-                            <i data-lucide="book-open" class="cv-icon"></i>
-                        </div>
-                        <h3 class="section-title">Formación Continua</h3>
-                    </div>
-                    <div class="course-box">
-                        <ul class="item-list" style="gap: 4px;">
-                            <li><strong>• Economía y Finanzas de Empresas</strong> — Univ. de Palermo / Coursera (2026)</li>
-                            <li><strong>• Gestión Empresarial Exitosa para Pymes</strong> — P. Univ. Católica de Chile / Coursera (2025)</li>
-                            <li><strong>• Cómo hablar bien en público</strong> — Univ. Autònoma de Barcelona / Coursera (2025, 15 h)</li>
-                            <li><strong>• Inglés Básico - Nivel 2</strong> — SENA CISM (2022, 48 h)</li>
-                            <li><strong>• 5 Encuentro de Semilleros de Investigación CISM</strong> — SENA (2022, 10 h)</li>
-                        </ul>
-                    </div>
-                </section>
-
-                <!-- 6. REFERENCIAS (6 CONTACTOS CLASIFICADOS) -->
-                <section class="glass-module module-grow">
-                    <div class="section-header">
-                        <div class="section-icon-badge">
-                            <i data-lucide="users" class="cv-icon"></i>
-                        </div>
-                        <h3 class="section-title">Referencias</h3>
-                    </div>
-
-                    <div class="ref-section-content">
-                        <!-- Laborales -->
-                        <div>
-                            <div class="ref-group-title">Referencias Laborales</div>
-                            <div class="ref-grid-2col">
-                                <div class="ref-card-compact">
-                                    <span class="ref-name">Julie Viviana Barrero Peña</span>
-                                    <span class="ref-role">Bacterióloga</span>
-                                    <span class="ref-phone"><i data-lucide="phone" class="cv-icon"></i> 311 505 3347</span>
-                                </div>
-                                <div class="ref-card-compact">
-                                    <span class="ref-name">Marta Ligia Mesa Pachón</span>
-                                    <span class="ref-role">Bacterióloga Coordinadora de Laboratorio</span>
-                                    <span class="ref-phone"><i data-lucide="phone" class="cv-icon"></i> 318 436 8365</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Personales -->
-                        <div>
-                            <div class="ref-group-title">Referencias Personales</div>
-                            <div class="ref-grid-2col">
-                                <div class="ref-card-compact">
-                                    <span class="ref-name">Ángela Arcila Silva</span>
-                                    <span class="ref-role">Auxiliar de Facturación</span>
-                                    <span class="ref-phone"><i data-lucide="phone" class="cv-icon"></i> 320 272 9266</span>
-                                </div>
-                                <div class="ref-card-compact">
-                                    <span class="ref-name">Juan Ángel Velandia</span>
-                                    <span class="ref-role">Contratista de la Gobernación</span>
-                                    <span class="ref-phone"><i data-lucide="phone" class="cv-icon"></i> 304 249 0904</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Familiares -->
-                        <div>
-                            <div class="ref-group-title">Referencias Familiares</div>
-                            <div class="ref-grid-2col">
-                                <div class="ref-card-compact">
-                                    <span class="ref-name">Martha Lucía Liévano Sánchez</span>
-                                    <span class="ref-role">Técnica Administradora</span>
-                                    <span class="ref-phone"><i data-lucide="phone" class="cv-icon"></i> 320 274 9883</span>
-                                </div>
-                                <div class="ref-card-compact">
-                                    <span class="ref-name">Edson González Liévano</span>
-                                    <span class="ref-role">Agricultor</span>
-                                    <span class="ref-phone"><i data-lucide="phone" class="cv-icon"></i> 320 824 1118</span>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-
-            </div>
-
+            <a href="#experiencia" class="inline-flex items-center justify-center rounded-full border border-light-outline bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="font-body text-label-lg">Explorar trayectoria</span>
+            </a>
+          </div>
         </div>
 
+        <!-- Editorial Dossier / Contact Card -->
+        <aside class="lg:col-span-4">
+          <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Ficha de contacto</h2>
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">badge</span>
+            </header>
+
+            <dl class="flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-title-md mt-gutter-xs" aria-hidden="true">call</span>
+                <div class="flex flex-col">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">Celular / WhatsApp</dt>
+                  <dd class="font-body text-body-md text-light-on-surface tabular-nums">
+                    <a href="tel:+573219842952" class="hover:text-light-primary underline decoration-light-outline-variant underline-offset-4">321 984 2952</a>
+                  </dd>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-title-md mt-gutter-xs" aria-hidden="true">mail</span>
+                <div class="flex flex-col min-w-0">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">Correo electrónico</dt>
+                  <dd class="font-body text-body-md text-light-on-surface break-all">
+                    <a href="mailto:moraalejita112515@gmail.com" class="hover:text-light-primary underline decoration-light-outline-variant underline-offset-4">moraalejita112515@gmail.com</a>
+                  </dd>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-secondary text-title-md mt-gutter-xs" aria-hidden="true">location_on</span>
+                <div class="flex flex-col">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">Ubicación</dt>
+                  <dd id="contactLocation" class="font-body text-body-md text-light-on-surface">Villavicencio, Meta, Colombia</dd>
+                </div>
+              </div>
+
+              <div class="sensitive-data grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+                <div class="flex flex-col">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">Nacimiento</dt>
+                  <dd class="font-body text-body-md text-light-on-surface">14 de enero de 2002</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="font-label text-label-md text-light-on-surface-variant">Estado civil</dt>
+                  <dd class="font-body text-body-md text-light-on-surface">Soltera</dd>
+                </div>
+              </div>
+
+              <div class="sensitive-data pt-gutter-xs">
+                <dt class="font-label text-label-md text-light-on-surface-variant">Documento</dt>
+                <dd class="font-body text-body-md text-light-on-surface tabular-nums">C.C. 1.006.772.715 de Villavicencio, Meta</dd>
+              </div>
+            </dl>
+          </article>
+        </aside>
+      </section>
+
+      <!-- Editorial Highlights Strip -->
+      <section aria-label="Resumen de trayectoria" class="highlights-strip grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg border-b border-light-outline-variant pb-section">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-display text-display-md-mobile md:text-display-md text-light-primary tabular-nums">+4 años</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">Experiencia continua en gestión administrativa, atención digital y recepción clínica.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-display text-display-md-mobile md:text-display-md text-light-secondary">Prepagada</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">Tramitación y validación de autorizaciones médicas en plataformas web y aseguradoras.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-display text-display-md-mobile md:text-display-md text-light-tertiary">SENA · UNIMINUTO</span>
+          <p class="font-body text-body-md text-light-on-surface-variant">Tecnóloga titulada y estudiante activa de Administración de Empresas.</p>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experiencia" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start border-b border-light-outline-variant pb-section">
+        <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Experiencia Laboral</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Trayectoria sostenida en el sector salud, combinando atención presencial y digital con rigor administrativo.
+          </p>
+
+          <!-- Interactive Stage Filter -->
+          <div class="exp-filters flex flex-wrap gap-gutter-sm pt-gutter-xs" role="group" aria-label="Filtrar etapas laborales">
+            <button type="button" data-exp-filter="all" aria-pressed="true" class="exp-filter-btn inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-md">Trayectoria completa</span>
+            </button>
+            <button type="button" data-exp-filter="vinculacion" aria-pressed="false" class="exp-filter-btn inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <span class="font-label text-label-md">2023 – 2026</span>
+            </button>
+            <button type="button" data-exp-filter="practica" aria-pressed="false" class="exp-filter-btn inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:border-light-primary">
+              <span class="font-label text-label-md">Etapa SENA</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+          <!-- Primary Experience Card -->
+          <article data-exp-card="vinculacion" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 id="expRoleTitle" class="font-headline text-headline-md text-light-on-surface">
+                  Auxiliar Administrativa y Auxiliar de Recepción
+                </h3>
+                <p id="expCompanyText" class="font-title text-title-md text-light-primary">
+                  Laboratorio Clínico Martha Dussan — Villavicencio, Meta
+                </p>
+                <p class="font-body text-body-md text-light-on-surface-variant italic">
+                  Etapa práctica SENA: Sep. 2022 – Feb. 2023 · Vinculación continua: 2023 – 2026
+                </p>
+              </div>
+
+              <span id="expPeriodText" class="inline-flex items-center self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs shrink-0">
+                <span class="font-label text-label-md tabular-nums">Sep. 2022 – Actualidad (2026)</span>
+              </span>
+            </header>
+
+            <ul id="expBulletsList" class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-primary text-title-md mt-gutter-xs shrink-0" aria-hidden="true">support_agent</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h4 class="font-title text-title-md text-light-on-surface">Recepción y Atención al Usuario</h4>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Recepción presencial de pacientes y servicio al cliente por medio de WhatsApp corporativo (orientación de exámenes, agendamiento, cotizaciones y entrega de resultados).
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-secondary text-title-md mt-gutter-xs shrink-0" aria-hidden="true">fact_check</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h4 class="font-title text-title-md text-light-on-surface">Gestión de Medicina Prepagada</h4>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Tramitación, validación y gestión de autorizaciones médicas en plataformas digitales de medicina prepagada y aseguradoras.
+                  </p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-light-tertiary text-title-md mt-gutter-xs shrink-0" aria-hidden="true">folder_managed</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h4 class="font-title text-title-md text-light-on-surface">Gestión Administrativa y Archivo</h4>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Apoyo administrativo operativo, organización, clasificación y control de archivo físico y digital.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </article>
+
+          <!-- SENA Practicum Milestone Card -->
+          <article data-exp-card="practica" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md text-light-on-surface">
+                Etapa Práctica Productiva — SENA
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Laboratorio Clínico Martha Dussan · Transición directa a vinculación laboral continua por desempeño sobresaliente.
+              </p>
+            </div>
+            <span class="inline-flex items-center self-start sm:self-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs shrink-0">
+              <span class="font-label text-label-md tabular-nums">Sep. 2022 – Feb. 2023</span>
+            </span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Education & Competencies -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start border-b border-light-outline-variant pb-section">
+        <!-- Education Column -->
+        <div id="formacion" class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Formación Académica</h2>
+
+          <div class="flex flex-col gap-gutter-md" id="educationList">
+            <article class="edu-entry rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-primary uppercase">Pregrado Profesional</span>
+                <span class="edu-year font-label text-label-md text-light-secondary tabular-nums">2025 – En curso</span>
+              </div>
+              <h3 class="edu-degree font-headline text-headline-md text-light-on-surface">Administración de Empresas</h3>
+              <p class="edu-institution font-body text-body-md text-light-on-surface-variant">
+                Corporación Universitaria Minuto de Dios (UNIMINUTO) – Villavicencio, Meta
+              </p>
+            </article>
+
+            <article class="edu-entry rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-tertiary uppercase">Tecnología Titulada</span>
+                <span class="edu-year font-label text-label-md text-light-on-surface-variant tabular-nums">Graduada en 2023</span>
+              </div>
+              <h3 class="edu-degree font-headline text-headline-md text-light-on-surface">Tecnóloga en Gestión Administrativa</h3>
+              <p class="edu-institution font-body text-body-md text-light-on-surface-variant">
+                SENA - CISM | Etapa lectiva: Mar. 01/2021 – Sep. 01/2022 | Etapa práctica: Sep. 02/2022 – Feb. 28/2023 – Villavicencio, Meta
+              </p>
+            </article>
+
+            <article class="edu-entry rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-secondary uppercase">Formación Técnica</span>
+                <span class="edu-year font-label text-label-md text-light-on-surface-variant tabular-nums">Graduada en 2019</span>
+              </div>
+              <h3 class="edu-degree font-headline text-headline-md text-light-on-surface">Técnico en Operación de Eventos</h3>
+              <p class="edu-institution font-body text-body-md text-light-on-surface-variant">
+                SENA - CISM – Restrepo, Meta
+              </p>
+            </article>
+
+            <article class="edu-entry rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant uppercase">Educación Media Técnica</span>
+                <span class="edu-year font-label text-label-md text-light-on-surface-variant tabular-nums">Graduada en 2019</span>
+              </div>
+              <h3 class="edu-degree font-headline text-headline-md text-light-on-surface">Bachiller Técnico – Especialidad: Operación de Eventos</h3>
+              <p class="edu-institution font-body text-body-md text-light-on-surface-variant">
+                Institución Educativa Francisco Torres León (Puente Amarillo) – Restrepo, Meta
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Competencies & Continuing Education Column -->
+        <div id="competencias" class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Competencias &amp; Formación Continua</h2>
+
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface">Competencias Técnicas</h3>
+              <div id="techSkillsTags" class="flex flex-wrap gap-gutter-sm">
+                <span class="tag-pill inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md">Auxiliar de Recepción</span>
+                <span class="tag-pill inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md">Medicina Prepagada</span>
+                <span class="tag-pill inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md">WhatsApp Corporativo</span>
+                <span class="tag-pill inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md">Organización de Archivo</span>
+                <span class="tag-pill inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md">Operación de Eventos</span>
+                <span class="tag-pill inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md">Excel Básico</span>
+                <span class="tag-pill inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md">Paquete Office</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface">Habilidades Blandas</h3>
+              <div id="softSkillsTags" class="flex flex-wrap gap-gutter-sm">
+                <span class="tag-pill inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md">Liderazgo</span>
+                <span class="tag-pill inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md">Solución Rápida de Problemas</span>
+                <span class="tag-pill inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md">Trabajo en Equipo</span>
+                <span class="tag-pill inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md">Organización</span>
+                <span class="tag-pill inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md">Responsabilidad</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+              <h3 class="font-title text-title-md text-light-on-surface">Formación Continua (Coursera &amp; SENA)</h3>
+              <ul id="coursesList" class="flex flex-col gap-gutter-xs font-body text-body-md text-light-on-surface-variant">
+                <li>• <strong class="text-light-on-surface">Economía y Finanzas de Empresas</strong> — Universidad de Palermo / Coursera (2026)</li>
+                <li>• <strong class="text-light-on-surface">Gestión Empresarial Exitosa para Pymes</strong> — P. Univ. Católica de Chile / Coursera (2025)</li>
+                <li>• <strong class="text-light-on-surface">Cómo hablar bien en público</strong> — Univ. Autònoma de Barcelona / Coursera (2025, 15 h)</li>
+                <li>• <strong class="text-light-on-surface">Inglés Básico - Nivel 2</strong> — SENA CISM (2022, 48 h)</li>
+                <li>• <strong class="text-light-on-surface">5 Encuentro de Semilleros de Investigación CISM</strong> — SENA (2022, 10 h)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Action Card -->
+          <article class="cta-card rounded-md bg-light-surface-container border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-md text-light-on-surface">¿Conversamos sobre una oportunidad?</h3>
+              <p id="ctaSubtitle" class="font-body text-body-md text-light-on-surface-variant">
+                Disponible en Villavicencio, Meta y modalidad remota para roles administrativos, recepción y servicio al usuario.
+              </p>
+            </header>
+            <footer class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="mailto:moraalejita112515@gmail.com" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+                <span class="font-body text-label-lg">moraalejita112515@gmail.com</span>
+              </a>
+              <a href="tel:+573219842952" class="inline-flex items-center gap-gutter-sm rounded-full border border-light-outline bg-light-surface-container-lowest text-light-on-surface px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">call</span>
+                <span class="font-body text-label-lg tabular-nums">321 984 2952</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- References Section -->
+      <section id="referencias" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Referencias</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Contactos laborales, personales y familiares verificables.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <!-- Laborales -->
+          <div class="ref-group rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="ref-group-title font-label text-label-md text-light-primary uppercase tracking-wider border-b border-light-outline-variant pb-gutter-xs">Referencias Laborales</h3>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="ref-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="ref-name font-title text-title-md text-light-on-surface">Julie Viviana Barrero Peña</span>
+                <span class="ref-role font-body text-body-md text-light-on-surface-variant">Bacterióloga</span>
+                <span class="ref-phone font-label text-label-md text-light-secondary tabular-nums">311 505 3347</span>
+              </div>
+              <div class="ref-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="ref-name font-title text-title-md text-light-on-surface">Marta Ligia Mesa Pachón</span>
+                <span class="ref-role font-body text-body-md text-light-on-surface-variant">Bacterióloga Coordinadora de Laboratorio</span>
+                <span class="ref-phone font-label text-label-md text-light-secondary tabular-nums">318 436 8365</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personales -->
+          <div class="ref-group rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="ref-group-title font-label text-label-md text-light-primary uppercase tracking-wider border-b border-light-outline-variant pb-gutter-xs">Referencias Personales</h3>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="ref-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="ref-name font-title text-title-md text-light-on-surface">Ángela Arcila Silva</span>
+                <span class="ref-role font-body text-body-md text-light-on-surface-variant">Auxiliar de Facturación</span>
+                <span class="ref-phone font-label text-label-md text-light-secondary tabular-nums">320 272 9266</span>
+              </div>
+              <div class="ref-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="ref-name font-title text-title-md text-light-on-surface">Juan Ángel Velandia</span>
+                <span class="ref-role font-body text-body-md text-light-on-surface-variant">Contratista de la Gobernación</span>
+                <span class="ref-phone font-label text-label-md text-light-secondary tabular-nums">304 249 0904</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Familiares -->
+          <div class="ref-group rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="ref-group-title font-label text-label-md text-light-primary uppercase tracking-wider border-b border-light-outline-variant pb-gutter-xs">Referencias Familiares</h3>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="ref-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="ref-name font-title text-title-md text-light-on-surface">Martha Lucía Liévano Sánchez</span>
+                <span class="ref-role font-body text-body-md text-light-on-surface-variant">Técnica Administradora</span>
+                <span class="ref-phone font-label text-label-md text-light-secondary tabular-nums">320 274 9883</span>
+              </div>
+              <div class="ref-card rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+                <span class="ref-name font-title text-title-md text-light-on-surface">Edson González Liévano</span>
+                <span class="ref-role font-body text-body-md text-light-on-surface-variant">Agricultor</span>
+                <span class="ref-phone font-label text-label-md text-light-secondary tabular-nums">320 824 1118</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- BOTÓN MINIMALISTA INFERIOR + CAMBIO A PERFIL REMOTO -->
-    <div class="bottom-print-bar">
-        <button class="btn-minimal-trigger" onclick="openPrintModal()" aria-label="Opciones de documento" title="Imprimir o descargar PDF">
-            <i data-lucide="printer"></i>
+    <!-- Editorial Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          Daniela Alejandra Jiménez Mora · Hoja de Vida Editorial
+        </p>
+        <p id="copy-status" class="font-label text-label-md text-light-secondary" role="status" aria-live="polite"></p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal Selector de Formatos de Impresión / PDF -->
+  <div class="editorial-overlay" id="printModal" onclick="if (event.target.id === 'printModal') closePrintModal()">
+    <div class="bg-light-surface-container-low border border-light-outline-variant rounded-lg max-w-xl w-full max-h-[88vh] overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <h3 class="font-headline text-headline-md text-light-on-surface flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary" aria-hidden="true">description</span>
+          Formato de Impresión / PDF
+        </h3>
+        <button type="button" onclick="closePrintModal()" aria-label="Cerrar modal" class="w-9 h-9 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container text-light-on-surface-variant">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
-        <button class="btn-mode-toggle" id="profileModeToggle" onclick="toggleRemoteViewMode()" aria-pressed="false" title="Alternar vista entre CV General y Perfil Remoto Administrativo">
-            <i data-lucide="laptop"></i>
-            <span id="profileModeToggleLabel">Vista: Perfil Remoto</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="format-card" onclick="selectFormat('ats', this)">
+          <input type="radio" name="printFormatChoice" value="ats" class="mt-1 accent-[#A6331B]">
+          <div>
+            <h4 class="font-title text-title-md text-light-on-surface">1. Formato ATS / Harvard (Texto Seleccionable)</h4>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Una sola columna, texto negro sobre blanco, sin foto ni datos sensibles. Ideal para LinkedIn, Computrabajo, Magneto y Elempleo.
+            </p>
+          </div>
+        </label>
+
+        <label class="format-card" onclick="selectFormat('remote', this)">
+          <input type="radio" name="printFormatChoice" value="remote" class="mt-1 accent-[#A6331B]">
+          <div>
+            <h4 class="font-title text-title-md text-light-on-surface">2. Perfil Remoto Administrativo (ATS – Texto Seleccionable)</h4>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Enfocado en trabajo remoto administrativo: atención digital, portales web de salud, autogestión y rápida adaptación a nuevos software.
+            </p>
+          </div>
+        </label>
+
+        <label class="format-card selected" onclick="selectFormat('executive', this)">
+          <input type="radio" name="printFormatChoice" value="executive" class="mt-1 accent-[#A6331B]" checked>
+          <div>
+            <h4 class="font-title text-title-md text-light-on-surface">3. Formato Editorial Crema &amp; Espresso (Completo)</h4>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Diseño editorial completo con fotografía y paleta crema, terracota y verde botánico. Ideal para enviar directo por correo o WhatsApp.
+            </p>
+          </div>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button type="button" onclick="closePrintModal()" class="rounded-full border border-light-outline px-gutter-lg py-gutter-sm font-body text-label-lg text-light-on-surface hover:bg-light-surface-container">Cancelar</button>
+        <button type="button" onclick="downloadCurriculumPDF()" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-body text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">file_download</span>
+          Descargar PDF
         </button>
+        <button type="button" onclick="executeSelectedPrint()" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-sm font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+          Imprimir
+        </button>
+      </div>
     </div>
+  </div>
 
-    <!-- MODAL SELECTOR DE FORMATOS DE IMPRESIÓN / PDF -->
-    <div class="modal-overlay" id="printModal" onclick="handleOverlayClick(event)">
-        <div class="modal-glass-card">
-            <div class="modal-header">
-                <h3>
-                    <i data-lucide="file-text"></i>
-                    Formato de Impresión / PDF
-                </h3>
-                <button class="modal-close-btn" onclick="closePrintModal()" title="Cerrar modal">
-                    <i data-lucide="x"></i>
-                </button>
-            </div>
-
-            <div class="format-options">
-                <!-- 1. ATS / HARVARD -->
-                <label class="format-card" onclick="selectFormat('ats', this)">
-                    <input type="radio" name="printFormatChoice" value="ats" class="format-radio">
-                    <div class="format-info">
-                        <h4>1. Formato ATS (Applicant Tracking System) / Harvard</h4>
-                        <p class="format-desc">
-                            Diseño minimalista de una sola columna, texto negro sobre fondo blanco, sin fotografía, sin gráficos ni tablas complejas. Ideal para postular en portales grandes (LinkedIn, Computrabajo, Magneto, Elempleo) o multinacionales donde un software (robot ATS) lee el PDF antes que un humano.
-                        </p>
-                    </div>
-                </label>
-
-                <!-- 2. EJECUTIVO MODERNO (RECOMENDADO) -->
-                <label class="format-card selected" onclick="selectFormat('executive', this)">
-                    <input type="radio" name="printFormatChoice" value="executive" class="format-radio" checked>
-                    <div class="format-info">
-                        <h4>2. Formato Ejecutivo / Corporativo Moderno (2 Columnas)</h4>
-                        <p class="format-desc">
-                            Divide la hoja en una columna principal (Perfil, Experiencia, Estudios) y una barra lateral (Contacto, Habilidades, Referencias), usando un color sobrio (azul oscuro, gris, verde petróleo) y foto opcional. Es el ideal para enviar por correo directo, WhatsApp corporativo o entregar impreso en empresas locales y medianas, porque permite que el reclutador escanee toda tu información en 10 segundos dentro de una sola página.
-                        </p>
-                    </div>
-                </label>
-
-                <!-- 3. CREATIVO / PORTAFOLIO WEB -->
-                <label class="format-card" onclick="selectFormat('creative', this)">
-                    <input type="radio" name="printFormatChoice" value="creative" class="format-radio">
-                    <div class="format-info">
-                        <h4>3. Formato Creativo / Portafolio Web</h4>
-                        <p class="format-desc">
-                            Diseños con alto componente visual, infografías o versiones en página web interactiva (HTML/CSS). Excelente para diferenciarse al enviar un enlace directo o para perfiles digitales, de diseño, marketing y tecnología.
-                        </p>
-                    </div>
-                </label>
-
-                <!-- 4. PERFIL REMOTO ADMINISTRATIVO (ATS) -->
-                <label class="format-card" onclick="selectFormat('remote', this)">
-                    <input type="radio" name="printFormatChoice" value="remote" class="format-radio">
-                    <div class="format-info">
-                        <h4>4. Perfil Remoto Administrativo (ATS – Texto Seleccionable)</h4>
-                        <p class="format-desc">
-                            Versión optimizada para postular a trabajos remotos en administración y soporte digital (sin foto ni datos sensibles, enfocada en gestión a distancia, atención por canales digitales, plataformas web y rápida adaptación a nuevos software).
-                        </p>
-                    </div>
-                </label>
-            </div>
-
-            <div class="modal-actions">
-                <button type="button" class="btn-cancel" onclick="closePrintModal()">Cancelar</button>
-                <button type="button" class="btn-modal-action btn-confirm-download" onclick="downloadCurriculumPDF()" title="Descargar archivo PDF directamente">
-                    <i data-lucide="file-down"></i>
-                    Descargar PDF
-                </button>
-                <button type="button" class="btn-modal-action btn-confirm-print" onclick="executeSelectedPrint()" title="Abrir cuadro de impresión">
-                    <i data-lucide="printer"></i>
-                    Imprimir Documento
-                </button>
-            </div>
-        </div>
+  <!-- Lightbox de Foto de Perfil -->
+  <div class="editorial-overlay" id="photoLightboxModal" onclick="if (event.target.id === 'photoLightboxModal') closePhotoLightbox()">
+    <div class="bg-light-surface border border-light-outline-variant rounded-lg max-w-md w-full p-gutter-xl flex flex-col items-center gap-gutter-md relative">
+      <button type="button" onclick="closePhotoLightbox()" aria-label="Cerrar vista amplia" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-light-outline-variant inline-flex items-center justify-center hover:bg-light-surface-container text-light-on-surface">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+      <div class="w-56 h-56 rounded-full overflow-hidden border-2 border-light-primary bg-light-surface-container">
+        <img src="img/foto-perfil.jpg" alt="Daniela Alejandra Jiménez Mora" class="w-full h-full object-cover object-top">
+      </div>
+      <h3 class="font-headline text-headline-md text-light-on-surface text-center">Daniela Alejandra Jiménez Mora</h3>
+      <p class="font-body text-body-md text-light-primary text-center">Tecnóloga en Gestión Administrativa &amp; Estudiante de Administración de Empresas</p>
+      <span class="inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md">
+        Perfil Administrativo &amp; Salud
+      </span>
     </div>
+  </div>
 
-    <!-- NOTIFICACIÓN TOAST FLOTANTE -->
-    <div class="toast-notification" id="toastNotification">
-        <i data-lucide="check-circle-2"></i>
-        <span id="toastMessage">Enlace copiado al portapapeles</span>
-    </div>
+  <!-- Toast flotante -->
+  <div class="editorial-toast" id="toastNotification">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+    <span id="toastMessage">Actualizado</span>
+  </div>
 
-    <!-- MODAL LIGHTBOX EXPANDIDO PARA FOTO DE PERFIL (FUTURISTA & ELEGANTE) -->
-    <div class="photo-lightbox-overlay" id="photoLightboxModal" onclick="handlePhotoOverlayClick(event)">
-        <div class="photo-lightbox-card">
-            <button type="button" class="photo-lightbox-close" onclick="closePhotoLightbox()" title="Cerrar vista amplia" aria-label="Cerrar">
-                <i data-lucide="x"></i>
-            </button>
-            <div class="photo-frame-halo">
-                <div class="photo-frame-inner">
-                    <img src="img/foto-perfil.jpg" 
-                         alt="Daniela Alejandra Jiménez Mora" 
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <span class="photo-fallback" style="font-size: 54px;">DJ</span>
-                </div>
-            </div>
-            <h3 class="photo-lightbox-name">Daniela Alejandra Jiménez Mora</h3>
-            <p class="photo-lightbox-title">Tecnóloga en Gestión Administrativa | Estudiante de Administración de Empresas</p>
-            <div class="photo-badge-status">
-                <span class="status-dot"></span>
-                <span>Perfil Administrativo & Salud</span>
-            </div>
-        </div>
-    </div>
+  <script>
+    let currentSelectedFormat = 'executive';
+    let isRemoteProfileActive = false;
 
-    <!-- Scripts de Interacción y Sincronización Dinámica -->
-    <script>
-        let currentSelectedFormat = 'executive';
-        let isRemoteProfileActive = false;
+    const PROFILE_MODES = {
+      general: {
+        badge: 'Disponible · Gestión Administrativa & Salud',
+        subtitle: 'Tecnóloga en Gestión Administrativa & Estudiante de Administración de Empresas',
+        profile: 'Tecnóloga en Gestión Administrativa del SENA y estudiante profesional de Administración de Empresas en UNIMINUTO, con más de 4 años de experiencia continua en el sector administrativo y de servicios de salud. Especializada en atención presencial y digital al usuario (WhatsApp corporativo), gestión y validación de autorizaciones en plataformas de medicina prepagada, y organización integral de archivo clínico y administrativo. Profesional organizada, resolutiva y con alta estabilidad laboral.',
+        location: 'Villavicencio, Meta, Colombia',
+        cta: 'Disponible en Villavicencio, Meta y modalidad remota para roles administrativos, recepción y servicio al usuario.',
+        expRole: 'Auxiliar Administrativa y Auxiliar de Recepción',
+        expBullets: [
+          { icon: 'support_agent', color: 'text-light-primary', title: 'Recepción y Atención al Usuario', text: 'Recepción presencial de pacientes y servicio al cliente por medio de WhatsApp corporativo (orientación de exámenes, agendamiento, cotizaciones y entrega de resultados).' },
+          { icon: 'fact_check', color: 'text-light-secondary', title: 'Gestión de Medicina Prepagada', text: 'Tramitación, validación y gestión de autorizaciones médicas en plataformas digitales de medicina prepagada y aseguradoras.' },
+          { icon: 'folder_managed', color: 'text-light-tertiary', title: 'Gestión Administrativa y Archivo', text: 'Apoyo administrativo operativo, organización, clasificación y control de archivo físico y digital.' }
+        ],
+        techSkills: ['Auxiliar de Recepción', 'Medicina Prepagada', 'WhatsApp Corporativo', 'Organización de Archivo', 'Operación de Eventos', 'Excel Básico', 'Paquete Office'],
+        softSkills: ['Liderazgo', 'Solución Rápida de Problemas', 'Trabajo en Equipo', 'Organización', 'Responsabilidad'],
+        btnLabel: 'Perfil Remoto'
+      },
+      remote: {
+        badge: 'Disponible · 100% Remoto / Teletrabajo',
+        subtitle: 'Asistente Administrativa Remota · Tecnóloga en Gestión Administrativa',
+        profile: 'Tecnóloga en Gestión Administrativa del SENA y estudiante de Administración de Empresas en UNIMINUTO, con más de 4 años de experiencia continua en soporte administrativo, atención digital al usuario y gestión documental en salud. Experiencia comprobada en canales digitales (WhatsApp Corporativo), agendamiento, elaboración de cotizaciones, validación de autorizaciones en portales web de aseguradoras y medicina prepagada, y archivo digital. Profesional autónoma, organizada y con rápida capacidad de aprendizaje para adaptarse a nuevos software.',
+        location: 'Colombia (Modalidad 100% Remota)',
+        cta: 'Disponible para cargos remotos en asistencia administrativa, coordinación de agenda, atención digital y autorizaciones en salud.',
+        expRole: 'Auxiliar Administrativa y Atención al Usuario (Presencial y Digital)',
+        expBullets: [
+          { icon: 'support_agent', color: 'text-light-primary', title: 'Atención Digital al Cliente y Agendamiento', text: 'Gestión diaria de WhatsApp corporativo para orientación de servicios, programación de citas, elaboración de cotizaciones y entrega oportuna de resultados.' },
+          { icon: 'fact_check', color: 'text-light-secondary', title: 'Gestión en Plataformas Web y Autorizaciones', text: 'Radicación, validación y seguimiento de autorizaciones médicas en portales digitales de medicina prepagada y aseguradoras.' },
+          { icon: 'folder_managed', color: 'text-light-tertiary', title: 'Soporte Administrativo y Archivo Digital', text: 'Apoyo administrativo transversal, clasificación, digitalización y control ordenado de archivo clínico y administrativo.' }
+        ],
+        techSkills: ['Asistencia Administrativa Digital', 'Plataformas Web de Salud', 'WhatsApp Corporativo', 'Archivo Digital', 'Excel Básico', 'Paquete Office', 'Inglés Básico (Nivel 2)'],
+        softSkills: ['Autogestión Remota', 'Aprendizaje Rápido', 'Comunicación Asertiva', 'Solución Rápida de Problemas', 'Liderazgo', 'Trabajo en Equipo'],
+        btnLabel: 'CV General'
+      }
+    };
 
-        const PROFILE_MODES = {
-            general: {
-                subtitle: 'Tecnóloga en Gestión Administrativa | Estudiante de Administración de Empresas',
-                profileHtml: `<span class="profile-highlight">Tecnóloga en Gestión Administrativa del SENA</span> y estudiante profesional de <span class="profile-highlight">Administración de Empresas</span>, con más de 4 años de experiencia continua en el sector administrativo y de servicios de salud desempeñándome como Auxiliar Administrativa y Auxiliar de Recepción. Especializada en atención presencial y digital al usuario (WhatsApp corporativo), gestión y validación de autorizaciones en plataformas de medicina prepagada, y organización integral de archivo clínico y administrativo. Profesional organizada, resolutiva y con alta estabilidad laboral, capaz de liderar procesos, trabajar en equipo y solucionar problemas rápidamente.`,
-                expRole: 'Auxiliar Administrativa y Auxiliar de Recepción',
-                expBullets: [
-                    '<strong>• Recepción y Atención al Usuario:</strong> Recepción presencial de pacientes y servicio al cliente por medio de WhatsApp corporativo (orientación de exámenes, agendamiento, cotizaciones y entrega de resultados).',
-                    '<strong>• Gestión de Medicina Prepagada:</strong> Tramitación, validación y gestión de autorizaciones médicas en plataformas digitales de medicina prepagada y aseguradoras.',
-                    '<strong>• Gestión Administrativa y Archivo:</strong> Apoyo administrativo operativo, organización, clasificación y control de archivo físico y digital.'
-                ],
-                softSkills: ['Liderazgo', 'Solución Rápida de Problemas', 'Trabajo en Equipo', 'Organización', 'Responsabilidad'],
-                techSkills: ['Auxiliar de Recepción', 'Medicina Prepagada', 'WhatsApp Corporativo', 'Organización de Archivo', 'Operación de Eventos', 'Excel Básico', 'Paquete Office'],
-                btnLabel: 'Vista: Perfil Remoto'
-            },
-            remote: {
-                subtitle: 'Asistente Administrativa Remota | Tecnóloga en Gestión Administrativa | Estudiante de Administración de Empresas',
-                profileHtml: `<span class="profile-highlight">Tecnóloga en Gestión Administrativa del SENA</span> y estudiante de <span class="profile-highlight">Administración de Empresas</span>, con más de 4 años de experiencia continua en soporte administrativo, atención digital al usuario y gestión documental en el sector salud. Experiencia comprobada en manejo de canales corporativos (WhatsApp Corporativo), agendamiento, elaboración de cotizaciones, trámite y validación de autorizaciones en portales web de aseguradoras y medicina prepagada, y organización de archivo digital. Profesional autónoma, organizada y con <span class="profile-highlight">rápida capacidad de aprendizaje para adaptarse a nuevos software</span> y operar procesos administrativos de forma remota con excelencia.`,
-                expRole: 'Auxiliar Administrativa y Atención al Usuario (Presencial y Digital)',
-                expBullets: [
-                    '<strong>• Atención Digital al Cliente y Agendamiento:</strong> Gestión diaria del canal digital WhatsApp corporativo para orientación de servicios, programación de citas, envío de cotizaciones y entrega oportuna de resultados.',
-                    '<strong>• Gestión en Plataformas Web y Autorizaciones:</strong> Radicación, validación y seguimiento de autorizaciones médicas en portales digitales de medicina prepagada y aseguradoras.',
-                    '<strong>• Soporte Administrativo y Archivo Digital:</strong> Apoyo administrativo transversal, clasificación, digitalización y control ordenado de archivo clínico y administrativo para consulta rápida.'
-                ],
-                softSkills: ['Autogestión Remota', 'Aprendizaje Rápido', 'Comunicación Asertiva', 'Solución Rápida de Problemas', 'Liderazgo', 'Trabajo en Equipo'],
-                techSkills: ['Asistencia Administrativa Digital', 'Plataformas Web de Salud', 'WhatsApp Corporativo', 'Organización de Archivo Digital', 'Excel Básico', 'Paquete Office', 'Inglés Básico (Nivel 2)'],
-                btnLabel: 'Volver a: CV General'
-            }
-        };
+    function applyProfileView(modeKey) {
+      const cfg = PROFILE_MODES[modeKey];
+      if (!cfg) return;
+      document.getElementById('availabilityBadgeText').textContent = cfg.badge;
+      document.getElementById('heroSubtitle').textContent = cfg.subtitle;
+      document.getElementById('perfil').textContent = cfg.profile;
+      document.getElementById('contactLocation').textContent = cfg.location;
+      document.getElementById('ctaSubtitle').textContent = cfg.cta;
+      document.getElementById('expRoleTitle').textContent = cfg.expRole;
 
-        function applyProfileView(modeKey) {
-            const cfg = PROFILE_MODES[modeKey];
-            if (!cfg) return;
-            const h2 = document.querySelector('.header-content h2');
-            const pText = document.querySelector('.profile-text');
-            const expRole = document.querySelector('.timeline-card .item-role');
-            const expList = document.querySelector('.timeline-card .item-list');
-            const skillBlocks = document.querySelectorAll('.skills-container > div');
-            const toggleBtn = document.getElementById('profileModeToggle');
-            const toggleLabel = document.getElementById('profileModeToggleLabel');
+      const bulletsEl = document.getElementById('expBulletsList');
+      bulletsEl.innerHTML = cfg.expBullets.map(b => `
+        <li class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined ${b.color} text-title-md mt-gutter-xs shrink-0" aria-hidden="true">${b.icon}</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h4 class="font-title text-title-md text-light-on-surface">${b.title}</h4>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">${b.text}</p>
+          </div>
+        </li>
+      `).join('');
 
-            if (h2) h2.textContent = cfg.subtitle;
-            if (pText) pText.innerHTML = cfg.profileHtml;
-            if (expRole) expRole.textContent = cfg.expRole;
-            if (expList) expList.innerHTML = cfg.expBullets.map(b => `<li>${b}</li>`).join('');
-            if (skillBlocks[0]) {
-                const tagsBox = skillBlocks[0].querySelector('.skill-tags');
-                if (tagsBox) tagsBox.innerHTML = cfg.techSkills.map(t => `<span class="tag-pill">${t}</span>`).join('');
-            }
-            if (skillBlocks[1]) {
-                const tagsBox = skillBlocks[1].querySelector('.skill-tags');
-                if (tagsBox) tagsBox.innerHTML = cfg.softSkills.map(t => `<span class="tag-pill">${t}</span>`).join('');
-            }
-            if (toggleLabel) toggleLabel.textContent = cfg.btnLabel;
-            if (toggleBtn) {
-                toggleBtn.classList.toggle('active-remote', modeKey === 'remote');
-                toggleBtn.setAttribute('aria-pressed', modeKey === 'remote' ? 'true' : 'false');
-            }
-        }
+      document.getElementById('techSkillsTags').innerHTML = cfg.techSkills
+        .map(t => `<span class="tag-pill inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-md">${t}</span>`)
+        .join('');
 
-        function toggleRemoteViewMode() {
-            isRemoteProfileActive = !isRemoteProfileActive;
-            applyProfileView(isRemoteProfileActive ? 'remote' : 'general');
-            showToast(isRemoteProfileActive ? 'Vista cambiada a Perfil Remoto Administrativo' : 'Vista cambiada a CV General');
-        }
+      document.getElementById('softSkillsTags').innerHTML = cfg.softSkills
+        .map(t => `<span class="tag-pill inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md">${t}</span>`)
+        .join('');
 
-        // Funciones del Modal de Foto (Lightbox)
-        function openPhotoLightbox() {
-            const modal = document.getElementById('photoLightboxModal');
-            if (modal) {
-                modal.classList.add('active');
-                lucide.createIcons();
-            }
-        }
+      const btn = document.getElementById('profileModeToggle');
+      document.getElementById('profileModeToggleLabel').textContent = cfg.btnLabel;
+      btn.setAttribute('aria-pressed', modeKey === 'remote' ? 'true' : 'false');
+      if (modeKey === 'remote') {
+        btn.classList.add('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-secondary');
+      } else {
+        btn.classList.remove('bg-light-secondary-container', 'text-light-on-secondary-container', 'border-light-secondary');
+      }
+    }
 
-        function closePhotoLightbox() {
-            const modal = document.getElementById('photoLightboxModal');
-            if (modal) {
-                modal.classList.remove('active');
-            }
-        }
+    function toggleRemoteViewMode() {
+      isRemoteProfileActive = !isRemoteProfileActive;
+      applyProfileView(isRemoteProfileActive ? 'remote' : 'general');
+      showToast(isRemoteProfileActive ? 'Vista cambiada a Perfil Remoto Administrativo' : 'Vista cambiada a CV General');
+    }
 
-        function handlePhotoOverlayClick(event) {
-            if (event.target.id === 'photoLightboxModal') {
-                closePhotoLightbox();
-            }
-        }
+    function openPrintModal() { document.getElementById('printModal').classList.add('active'); }
+    function closePrintModal() { document.getElementById('printModal').classList.remove('active'); }
+    function openPhotoLightbox() { document.getElementById('photoLightboxModal').classList.add('active'); }
+    function closePhotoLightbox() { document.getElementById('photoLightboxModal').classList.remove('active'); }
 
-        // Cierre con tecla Escape
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closePhotoLightbox();
-                closePrintModal();
-            }
+    function selectFormat(format, element) {
+      currentSelectedFormat = format;
+      document.querySelectorAll('.format-card').forEach(c => c.classList.remove('selected'));
+      element.classList.add('selected');
+      const radio = element.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+    }
+
+    function executeSelectedPrint() {
+      if (currentSelectedFormat === 'remote') {
+        isRemoteProfileActive = true;
+        applyProfileView('remote');
+        document.body.classList.remove('print-mode-executive');
+        document.body.classList.add('print-mode-ats');
+      } else {
+        document.body.classList.remove('print-mode-ats', 'print-mode-executive');
+        document.body.classList.add(`print-mode-${currentSelectedFormat}`);
+      }
+      closePrintModal();
+      setTimeout(() => window.print(), 150);
+    }
+
+    function generateSelectableATSPDF(fileName, isRemote) {
+      const jsPDFConstructor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
+      if (!jsPDFConstructor) return false;
+
+      const prevRemote = isRemoteProfileActive;
+      if (isRemote && !isRemoteProfileActive) applyProfileView('remote');
+      if (!isRemote && isRemoteProfileActive) applyProfileView('general');
+
+      const doc = new jsPDFConstructor({ orientation: 'portrait', unit: 'mm', format: 'letter' });
+      const margin = 15;
+      const maxWidth = 215.9 - margin * 2;
+      let y = 16;
+
+      const ensureSpace = (needed = 8) => {
+        if (y + needed > 266) { doc.addPage(); y = 16; }
+      };
+      const addSection = (title) => {
+        ensureSpace(12);
+        y += 3;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10.5);
+        doc.setTextColor(0, 0, 0);
+        doc.text(title.toUpperCase(), margin, y);
+        y += 1.5;
+        doc.setDrawColor(0, 0, 0);
+        doc.setLineWidth(0.4);
+        doc.line(margin, y, 215.9 - margin, y);
+        y += 4.5;
+      };
+      const addWrapped = (text, fontSize = 9.5, style = 'normal', indent = 0) => {
+        doc.setFont('helvetica', style);
+        doc.setFontSize(fontSize);
+        doc.splitTextToSize(text, maxWidth - indent).forEach(line => {
+          ensureSpace(5);
+          doc.text(line, margin + indent, y);
+          y += 4.2;
         });
+      };
 
-        function openPrintModal() {
-            document.getElementById('printModal').classList.add('active');
-            lucide.createIcons();
-        }
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(16);
+      doc.setTextColor(0, 0, 0);
+      doc.text('DANIELA ALEJANDRA JIMENEZ MORA', 107.95, y, { align: 'center' });
+      y += 5.5;
 
-        function closePrintModal() {
-            document.getElementById('printModal').classList.remove('active');
-        }
+      doc.setFontSize(10);
+      doc.text(
+        isRemote
+          ? 'Asistente Administrativa Remota | Tecnologa en Gestion Administrativa | Administracion de Empresas'
+          : 'Tecnologa en Gestion Administrativa | Estudiante de Administracion de Empresas',
+        107.95, y, { align: 'center' }
+      );
+      y += 5;
 
-        function handleOverlayClick(event) {
-            if (event.target.id === 'printModal') {
-                closePrintModal();
-            }
-        }
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.text(
+        isRemote
+          ? 'Colombia (Modalidad 100% Remota) | Cel: +57 321 984 2952 | Correo: moraalejita112515@gmail.com'
+          : 'Villavicencio, Meta, Colombia | Cel: 321 984 2952 | Correo: moraalejita112515@gmail.com',
+        107.95, y, { align: 'center' }
+      );
+      y += 3;
 
-        function selectFormat(format, element) {
-            currentSelectedFormat = format;
-            document.querySelectorAll('.format-card').forEach(card => card.classList.remove('selected'));
-            element.classList.add('selected');
-            const radio = element.querySelector('input[type="radio"]');
-            if (radio) radio.checked = true;
-        }
+      addSection('Perfil Profesional');
+      addWrapped(document.getElementById('perfil').innerText.trim(), 9.5, 'normal');
 
-        // Ejecución de impresión directa
-        function executeSelectedPrint() {
-            if (currentSelectedFormat === 'remote') {
-                isRemoteProfileActive = true;
-                applyProfileView('remote');
-                document.body.className = 'print-mode-ats';
-            } else {
-                document.body.className = `print-mode-${currentSelectedFormat}`;
-            }
-            closePrintModal();
+      addSection('Experiencia Laboral');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text(document.getElementById('expRoleTitle').innerText.trim(), margin, y);
+      doc.setFontSize(9);
+      doc.text(document.getElementById('expPeriodText').innerText.trim(), 215.9 - margin, y, { align: 'right' });
+      y += 4.5;
+      addWrapped(document.getElementById('expCompanyText').innerText.trim() + ' (Etapa practica SENA: Sep. 2022 - Feb. 2023 | Vinculacion continua: 2023 - 2026)', 9, 'italic');
+      document.querySelectorAll('#expBulletsList li').forEach(li => {
+        const h4 = li.querySelector('h4')?.innerText.trim() || '';
+        const p = li.querySelector('p')?.innerText.trim() || '';
+        addWrapped(`• ${h4}: ${p}`, 9.2, 'normal', 2);
+      });
 
-            setTimeout(() => {
-                window.print();
-            }, 150);
-        }
+      addSection('Formacion Academica');
+      document.querySelectorAll('#educationList .edu-entry').forEach(card => {
+        const deg = card.querySelector('.edu-degree')?.innerText.trim() || '';
+        const yr = card.querySelector('.edu-year')?.innerText.trim() || '';
+        const inst = card.querySelector('.edu-institution')?.innerText.trim() || '';
+        ensureSpace(10);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.text(deg, margin, y);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.text(yr, 215.9 - margin, y, { align: 'right' });
+        y += 4;
+        if (inst) addWrapped(inst, 8.8, 'normal');
+        y += 1;
+      });
 
-        // Genera PDF vectorial 100% texto seleccionable para sistemas ATS (sin imagen rasterizada ni datos sensibles)
-        function generateSelectableATSPDF(fileName, isRemote = false) {
-            const jsPDFConstructor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
-            if (!jsPDFConstructor) return false;
+      addSection('Habilidades');
+      const tech = Array.from(document.querySelectorAll('#techSkillsTags .tag-pill')).map(e => e.innerText.trim()).join(', ');
+      const soft = Array.from(document.querySelectorAll('#softSkillsTags .tag-pill')).map(e => e.innerText.trim()).join(', ');
+      addWrapped(`Competencias Tecnicas: ${tech}`, 9.2, 'normal');
+      addWrapped(`Habilidades Blandas: ${soft}`, 9.2, 'normal');
 
-            const prevRemoteState = isRemoteProfileActive;
-            if (isRemote && !isRemoteProfileActive) {
-                applyProfileView('remote');
-            }
+      addSection('Formacion Continua');
+      document.querySelectorAll('#coursesList li').forEach(li => addWrapped(li.innerText.trim(), 9, 'normal', 2));
 
-            const doc = new jsPDFConstructor({ orientation: 'portrait', unit: 'mm', format: 'letter' });
-            const margin = 15;
-            const maxWidth = 215.9 - margin * 2;
-            let y = 16;
+      addSection('Referencias');
+      if (isRemote) {
+        addWrapped('Referencias laborales y personales verificables disponibles bajo solicitud.', 9, 'normal');
+      } else {
+        document.querySelectorAll('#referencias .ref-group').forEach(group => {
+          const gTitle = group.querySelector('.ref-group-title')?.innerText.trim() || '';
+          addWrapped(gTitle + ':', 9.2, 'bold');
+          group.querySelectorAll('.ref-card').forEach(card => {
+            const n = card.querySelector('.ref-name')?.innerText.trim() || '';
+            const r = card.querySelector('.ref-role')?.innerText.trim() || '';
+            const p = card.querySelector('.ref-phone')?.innerText.trim() || '';
+            addWrapped(`- ${n} (${r}) | Tel: ${p}`, 8.8, 'normal', 3);
+          });
+        });
+      }
 
-            const ensureSpace = (needed = 8) => {
-                if (y + needed > 266) {
-                    doc.addPage();
-                    y = 16;
-                }
-            };
+      doc.save(fileName);
+      applyProfileView(prevRemote ? 'remote' : 'general');
+      return true;
+    }
 
-            const addSection = (title) => {
-                ensureSpace(12);
-                y += 3;
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(10.5);
-                doc.setTextColor(0, 0, 0);
-                doc.text(title.toUpperCase(), margin, y);
-                y += 1.5;
-                doc.setDrawColor(0, 0, 0);
-                doc.setLineWidth(0.4);
-                doc.line(margin, y, 215.9 - margin, y);
-                y += 4.5;
-            };
+    async function downloadCurriculumPDF() {
+      const isRemote = currentSelectedFormat === 'remote';
+      closePrintModal();
+      const fileName = isRemote
+        ? 'CV-Daniela-Jimenez-Remoto-ATS.pdf'
+        : (currentSelectedFormat === 'ats' ? 'CV-Daniela-Jimenez-ATS-Harvard.pdf' : 'CV-Daniela-Jimenez-Editorial.pdf');
 
-            const addWrapped = (text, fontSize = 9.5, style = 'normal', indent = 0) => {
-                doc.setFont('helvetica', style);
-                doc.setFontSize(fontSize);
-                const lines = doc.splitTextToSize(text, maxWidth - indent);
-                lines.forEach(line => {
-                    ensureSpace(5);
-                    doc.text(line, margin + indent, y);
-                    y += 4.2;
-                });
-            };
+      if ((currentSelectedFormat === 'ats' || isRemote) && generateSelectableATSPDF(fileName, isRemote)) {
+        showToast(isRemote ? 'PDF Remoto ATS descargado con éxito' : 'PDF ATS con texto seleccionable descargado');
+        return;
+      }
 
-            // Encabezado limpio ATS (sin foto ni datos sensibles)
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(16);
-            doc.setTextColor(0, 0, 0);
-            doc.text('DANIELA ALEJANDRA JIMENEZ MORA', 107.95, y, { align: 'center' });
-            y += 5.5;
+      showToast('Abriendo vista de impresión / Guardar como PDF...');
+      executeSelectedPrint();
+    }
 
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(10);
-            const subtitleText = isRemote
-                ? 'Asistente Administrativa Remota | Tecnologa en Gestion Administrativa | Administracion de Empresas'
-                : 'Tecnologa en Gestion Administrativa | Estudiante de Administracion de Empresas';
-            doc.text(subtitleText, 107.95, y, { align: 'center' });
-            y += 5;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.add('active');
+      setTimeout(() => toast.classList.remove('active'), 3200);
+    }
 
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(9);
-            const contactText = isRemote
-                ? 'Colombia (Modalidad 100% Remota) | Cel: +57 321 984 2952 | Correo: moraalejita112515@gmail.com'
-                : 'Villavicencio, Meta, Colombia | Cel: 321 984 2952 | Correo: moraalejita112515@gmail.com';
-            doc.text(contactText, 107.95, y, { align: 'center' });
-            y += 3;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closePhotoLightbox(); closePrintModal(); }
+    });
 
-            addSection('Perfil Profesional');
-            const profileEl = document.querySelector('.profile-text');
-            if (profileEl) addWrapped(profileEl.innerText.trim(), 9.5, 'normal');
+    (function () {
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyStatus = document.getElementById('copy-status');
+      const email = 'moraalejita112515@gmail.com';
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(function () {});
+          }
+          showToast('Correo copiado: ' + email);
+          if (copyStatus) {
+            copyStatus.textContent = 'Correo copiado: ' + email;
+            setTimeout(() => { copyStatus.textContent = ''; }, 3000);
+          }
+        });
+      }
 
-            addSection('Experiencia Laboral');
-            const roleEl = document.querySelector('.item-role');
-            const periodEl = document.querySelector('.item-period');
-            const compEl = document.querySelector('.item-company');
-            if (roleEl) {
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(10);
-                doc.text(roleEl.innerText.trim(), margin, y);
-                if (periodEl) {
-                    doc.setFontSize(9);
-                    doc.text(periodEl.innerText.trim(), 215.9 - margin, y, { align: 'right' });
-                }
-                y += 4.5;
-            }
-            if (compEl) addWrapped(compEl.innerText.replace(/\s+/g, ' ').trim(), 9, 'italic');
-            document.querySelectorAll('.timeline-card .item-list li').forEach(li => {
-                addWrapped(li.innerText.trim(), 9.2, 'normal', 2);
-            });
-
-            addSection('Formacion Academica');
-            document.querySelectorAll('.edu-card-sub').forEach(card => {
-                const deg = card.querySelector('.edu-degree')?.innerText.trim() || '';
-                const yr = card.querySelector('.edu-year')?.innerText.trim() || '';
-                const inst = card.querySelector('.edu-institution')?.innerText.trim() || '';
-                ensureSpace(10);
-                doc.setFont('helvetica', 'bold');
-                doc.setFontSize(9.5);
-                doc.text(deg, margin, y);
-                doc.setFont('helvetica', 'normal');
-                doc.setFontSize(9);
-                doc.text(yr, 215.9 - margin, y, { align: 'right' });
-                y += 4;
-                if (inst) addWrapped(inst, 8.8, 'normal');
-                y += 1;
-            });
-
-            addSection('Habilidades');
-            const skillGroups = Array.from(document.querySelectorAll('.skills-container > div'));
-            skillGroups.forEach(group => {
-                const title = group.querySelector('.skill-subgroup-title')?.innerText.trim() || '';
-                const tags = Array.from(group.querySelectorAll('.tag-pill')).map(t => t.innerText.trim()).join(', ');
-                addWrapped(`${title}: ${tags}`, 9.2, 'normal');
-            });
-
-            addSection('Formacion Continua');
-            document.querySelectorAll('.course-box li').forEach(li => {
-                addWrapped(li.innerText.trim(), 9, 'normal', 2);
-            });
-
-            addSection('Referencias');
-            if (isRemote) {
-                addWrapped('Referencias laborales y personales verificables disponibles bajo solicitud.', 9, 'normal');
-            } else {
-                document.querySelectorAll('.ref-section-content > div').forEach(group => {
-                    const gTitle = group.querySelector('.ref-group-title')?.innerText.trim() || '';
-                    addWrapped(gTitle + ':', 9.2, 'bold');
-                    group.querySelectorAll('.ref-card-compact').forEach(card => {
-                        const n = card.querySelector('.ref-name')?.innerText.trim() || '';
-                        const r = card.querySelector('.ref-role')?.innerText.trim() || '';
-                        const p = card.querySelector('.ref-phone')?.innerText.trim() || '';
-                        addWrapped(`- ${n} (${r}) | Tel: ${p}`, 8.8, 'normal', 3);
-                    });
-                });
-            }
-
-            doc.save(fileName);
-            if (isRemote && !prevRemoteState) {
-                applyProfileView('general');
-            }
-            return true;
-        }
-
-        // Descarga directa a archivo PDF sin corrupción y con medidas Carta exactas
-        async function downloadCurriculumPDF() {
-            const isRemote = currentSelectedFormat === 'remote';
-            document.body.className = isRemote ? 'print-mode-ats' : `print-mode-${currentSelectedFormat}`;
-            closePrintModal();
-
-            const formatName = isRemote
-                ? 'Remoto-ATS'
-                : (currentSelectedFormat === 'ats' ? 'ATS-Harvard' : (currentSelectedFormat === 'creative' ? 'Creativo' : 'Ejecutivo'));
-            const fileName = `CV-Daniela-Jimenez-${formatName}.pdf`;
-
-            // En modos ATS (General o Remoto) generamos PDF con texto 100% seleccionable
-            if ((currentSelectedFormat === 'ats' || isRemote) && generateSelectableATSPDF(fileName, isRemote)) {
-                showToast(isRemote ? 'PDF Remoto ATS descargado con éxito' : 'PDF ATS con texto seleccionable descargado');
-                return;
-            }
-
-            showToast('Generando archivo PDF...');
-            const sheetElement = document.querySelector('.cv-sheet');
-
-            try {
-                // Clonar elemento temporal para renderizado limpio de 215.9mm x 279.4mm sin interferencia de scroll o márgenes de pantalla
-                const printContainer = sheetElement.cloneNode(true);
-                printContainer.style.width = '215.9mm';
-                printContainer.style.minHeight = '279.4mm';
-                printContainer.style.maxHeight = '279.4mm';
-                printContainer.style.height = '279.4mm';
-                printContainer.style.position = 'fixed';
-                printContainer.style.top = '-99999px';
-                printContainer.style.left = '-99999px';
-                printContainer.style.zIndex = '-9999';
-                printContainer.style.margin = '0';
-                printContainer.style.borderRadius = '0';
-                printContainer.style.boxShadow = 'none';
-                printContainer.style.overflow = 'hidden';
-                printContainer.style.background = '#ffffff';
-                document.body.appendChild(printContainer);
-
-                if (typeof html2pdf !== 'undefined') {
-                    const opt = {
-                        margin: 0,
-                        filename: fileName,
-                        image: { type: 'jpeg', quality: 0.98 },
-                        html2canvas: {
-                            scale: 2,
-                            useCORS: true,
-                            allowTaint: true,
-                            backgroundColor: '#ffffff',
-                            logging: false
-                        },
-                        jsPDF: {
-                            unit: 'mm',
-                            format: 'letter',
-                            orientation: 'portrait'
-                        }
-                    };
-
-                    await html2pdf().set(opt).from(printContainer).save();
-                    document.body.removeChild(printContainer);
-                    showToast('Documento PDF descargado con éxito');
-                } else if (window.html2canvas && (window.jspdf || window.jsPDF)) {
-                    const canvas = await html2canvas(printContainer, {
-                        scale: 2,
-                        useCORS: true,
-                        allowTaint: true,
-                        backgroundColor: '#ffffff',
-                        logging: false
-                    });
-
-                    const imgData = canvas.toDataURL('image/jpeg', 0.98);
-                    const jsPDFConstructor = (window.jspdf && window.jspdf.jsPDF) ? window.jspdf.jsPDF : window.jsPDF;
-                    const pdf = new jsPDFConstructor({
-                        orientation: 'portrait',
-                        unit: 'mm',
-                        format: 'letter'
-                    });
-
-                    pdf.addImage(imgData, 'JPEG', 0, 0, 215.9, 279.4);
-                    pdf.save(fileName);
-                    document.body.removeChild(printContainer);
-                    showToast('Documento PDF descargado con éxito');
-                } else {
-                    document.body.removeChild(printContainer);
-                    window.print();
-                }
-            } catch (error) {
-                console.error('Error al generar PDF directo:', error);
-                showToast('Abriendo gestor para guardar PDF...');
-                setTimeout(() => {
-                    window.print();
-                }, 150);
-            }
-        }
-
-        // Función para compartir enlace del CV
-        function shareCurriculum() {
-            const shareData = {
-                title: 'CV - Daniela Alejandra Jiménez Mora',
-                text: 'Hoja de Vida de Daniela Alejandra Jiménez Mora | Tecnóloga en Gestión Administrativa & Salud',
-                url: window.location.href
-            };
-
-            if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
-                navigator.share(shareData).catch(() => copyToClipboard(window.location.href));
-            } else {
-                copyToClipboard(window.location.href);
-            }
-        }
-
-        function copyToClipboard(text) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(() => {
-                    showToast('Enlace de la hoja de vida copiado al portapapeles');
-                }).catch(() => {
-                    fallbackCopy(text);
-                });
-            } else {
-                fallbackCopy(text);
-            }
-        }
-
-        function fallbackCopy(text) {
-            const tempInput = document.createElement('input');
-            tempInput.value = text;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast('Enlace copiado al portapapeles');
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toastNotification');
-            const toastMsg = document.getElementById('toastMessage');
-            if (toast && toastMsg) {
-                toastMsg.textContent = message;
-                toast.classList.add('active');
-                setTimeout(() => {
-                    toast.classList.remove('active');
-                }, 3200);
-            }
-        }
-
-        // Inicializar iconos Lucide
-        lucide.createIcons();
-    </script>
+      const filterBtns = document.querySelectorAll('.exp-filter-btn');
+      const expCards = document.querySelectorAll('[data-exp-card]');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-exp-filter');
+          filterBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'exp-filter-btn inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change'
+              : 'exp-filter-btn inline-flex items-center rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface px-gutter-md py-gutter-xs transition-colors duration-state-change ease-state-change hover:border-light-primary';
+          });
+          expCards.forEach(function (card) {
+            const cardType = card.getAttribute('data-exp-card');
+            if (target === 'all' || target === cardType) card.removeAttribute('hidden');
+            else card.setAttribute('hidden', '');
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
